@@ -384,7 +384,7 @@ function tasks(){const m=me(),p=per(),out={real:0,ver:0,app:0,fin:0,tgt:0,beh:0}
   {const c=calc(s);if(s.fstat!=='disahkan'&&c.ready&&canFinal(s.emp))out.fin++;if(s.fstat!=='disahkan'&&c.all&&c.needB&&c.bs==null&&canBeh(s.emp))out.beh++}}return out}
 function render(){
  if(mode==='loading')return;
- const c=cfg();$('#coname').textContent=(c.company||'BPR')+' · Sistem Manajemen Kinerja';$('#simbar').hidden=!(c.uji||/simulasi/i.test(c.company||''));$('#simbar').textContent=c.uji?'Data uji coba: angka target dan realisasi bukan data aktual. Matikan di Pengaturan → Data setelah data asli masuk.':'Data simulasi: seluruh angka contoh bukan data aktual BPR';
+ const c=cfg();$('#coname').textContent=(c.company||'BPR')+' · Sistem Manajemen Kinerja';$('#simbar').hidden=true;$('#simbar').textContent=c.uji?'Data uji coba: angka target dan realisasi bukan data aktual. Matikan di Pengaturan → Data setelah data asli masuk.':'Data simulasi: seluruh angka contoh bukan data aktual BPR';
  const ps=periodList();$('#perSel').innerHTML=ps.map(([k,v])=>`<option value="${esc(k)}"${k===per()?' selected':''}>${esc(v.name)}${v.status==='tutup'?' (ditutup)':''}</option>`).join('');
  const m=me(),dk=demoOK();$('#meWrap').hidden=!dk;$('#meName').hidden=dk;if(!dk)$('#meName').innerHTML=`Masuk sebagai<b>${esc(m.name)}</b>${esc(m.role)}`;
  const myN=S.notif.filter(n=>n.to===m.id&&!n.read).length+reminders().length;$('#bn').textContent=myN||'';
