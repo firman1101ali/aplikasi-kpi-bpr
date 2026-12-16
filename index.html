@@ -1,0 +1,871 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aplikasi KPI BPR</title>
+<meta name="claude:search" content="Aplikasi manajemen kinerja (KPI) untuk bank perkreditan rakyat: master organisasi, indikator dan template KPI per jabatan, target dan cascading, input realisasi dengan bukti, impor Excel dan data core banking, verifikasi berjenjang, penilaian perilaku, kalibrasi, insentif, notifikasi, laporan PDF/Excel, backup dan audit trail. Tampilan aplikasi web gelap biru tua dengan dashboard per peran dan login per akun, mirip sistem HRIS atau balanced scorecard.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#e9ebee;--card:#ffffff;--card2:#f4f5f7;--line:#e4e6ea;--ink:#16181d;--mute:#7b808a;--acc:#e0482a;--acc2:#fdeee9;--blue:#3b6fd8;--teal:#2e9e8f;--red:#e0482a;--org:#f07a3a;--green:#1f9d55}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 "Inter",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter",system-ui,sans-serif;line-height:1.15;margin:0;letter-spacing:-.01em}
+h1{font-size:clamp(22px,3vw,28px);font-weight:700}h2{font-size:20px;font-weight:700}h3{font-size:15px;font-weight:600}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px}
+a{color:var(--acc)}
+.shell{display:grid;grid-template-columns:240px minmax(0,1fr);gap:14px;max-width:1480px;margin:auto;padding:14px;min-height:100vh;align-items:start}
+aside{background:var(--card2);border-radius:20px;padding:16px 12px;position:sticky;top:14px;display:flex;flex-direction:column;gap:18px;min-height:calc(100vh - 28px)}
+.brand{display:flex;gap:10px;align-items:center;padding:4px 8px}
+.logo{width:36px;height:36px;border-radius:50%;border:2px solid var(--ink);display:grid;place-items:center;font:800 14px "Inter";color:var(--ink)}
+.brand b{font:700 16px "Inter"}.brand small{display:block;color:var(--mute);font-size:12px;line-height:1.3}
+nav{display:flex;flex-direction:column;gap:2px}
+nav a{padding:10px 12px;color:#3d424b;text-decoration:none;font-weight:500;border-radius:12px;display:flex;align-items:center;justify-content:space-between}
+nav a:hover{background:#eceef1}
+nav a.on{background:var(--card);color:var(--ink);font-weight:600;box-shadow:0 1px 3px #0000000f}
+.wrap{display:flex;flex-direction:column;gap:14px}
+header{background:var(--card);border-radius:20px;padding:10px 14px}
+.top{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;justify-content:flex-end}
+.top .hello{margin-right:auto;font-weight:600;color:var(--mute);font-size:14px}
+.ctl{display:flex;flex-direction:column;font-size:12px;color:var(--mute)}
+select,input,textarea{font:14px "Inter",sans-serif;background:var(--card2);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:8px 12px;min-height:40px}
+textarea{width:100%;min-height:70px}
+input[type=checkbox]{min-height:auto;width:18px;height:18px;accent-color:var(--acc)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#bn:empty{display:none}#meName b{color:var(--ink);font-size:15px;display:block}
+#bell .n,nav a .n{background:var(--acc);color:#fff;border-radius:10px;padding:0 7px;font-size:12px;margin-left:5px;font-weight:600}
+main{background:var(--card2);border-radius:20px;padding:20px 20px 50px;min-height:70vh}
+.sim{background:var(--acc2);color:var(--acc);font-size:12px;font-weight:600;padding:6px 16px;text-align:center;border-radius:12px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 16px}
+.bar h1,.bar h2{margin-right:auto}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr))}
+.g2{grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr))}
+.card{background:var(--card);border:0;border-radius:18px;padding:16px 18px;box-shadow:0 1px 2px #00000008}
+.card>h3{margin-bottom:12px}
+.tile .v{font:700 clamp(24px,3vw,30px)/1.1 "Inter";margin:4px 0;letter-spacing:-.02em}
+.tile .l{color:var(--mute);font-size:13px;font-weight:500}
+.hero{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:14px;align-items:stretch;margin-bottom:14px}
+@media(max-width:900px){.hero{grid-template-columns:minmax(0,1fr)}}
+.hero .big{background:var(--card);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;box-shadow:0 1px 2px #00000008}
+.score{font:700 clamp(56px,8vw,88px)/1 "Inter";letter-spacing:-.03em}
+.mute{color:var(--mute)}.sm{font-size:13px}
+button,.btn{font:500 14px "Inter",sans-serif;min-height:40px;padding:8px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{background:#f7f7f8}
+button.p{background:var(--acc);color:#fff;border-color:var(--acc)}button.p:hover{background:#c93c20}
+button.d{background:var(--card);color:var(--acc);border-color:#f3c4b8}
+button.s{min-height:32px;padding:4px 11px;font-size:13px;border-radius:10px}
+button:disabled{opacity:.45;cursor:not-allowed}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;color:var(--mute);font-weight:500;font-size:11px;text-transform:uppercase;letter-spacing:.04em;padding:8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid #f0f1f3;vertical-align:middle}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}tr.click:hover td{background:#fafafa}
+.pill{display:inline-block;padding:2px 9px;border-radius:7px;font-size:11px;font-weight:700;white-space:nowrap;letter-spacing:.03em;text-transform:uppercase}
+.st-belum{background:#eef0f3;color:#6b7280}.st-diajukan{background:#fdf0dc;color:#b86e00}.st-diverifikasi{background:#e3edfd;color:#2f5fbf}.st-disetujui{background:#dff5e8;color:#16804a}.st-ditolak{background:#fde4de;color:#c23a1c}
+.rows{display:flex;flex-direction:column;gap:9px}
+.row{display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr) 4.2em;gap:10px;align-items:center;font-size:13px}
+.row .tr{background:#f0f1f4;border-radius:7px;height:20px;position:relative;overflow:hidden}
+.row .fl{height:100%;border-radius:7px}
+.row .ln{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink);opacity:.5}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.cols{display:flex;align-items:flex-end;gap:12px;height:180px;padding-top:10px}
+.cols>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end}
+.cols i{display:block;width:100%;max-width:44px;border-radius:22px;background:#5b8def}
+.cols span{font-size:12px;color:var(--mute);text-align:center}
+.tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:14px;background:var(--card);border-radius:14px;padding:4px;width:fit-content;max-width:100%}
+.tabs button{border:0;min-height:34px;border-radius:10px;color:var(--mute)}
+.tabs button.on{background:var(--card2);color:var(--ink);font-weight:600}
+.list{display:flex;flex-direction:column;gap:8px;margin:0;padding:0;list-style:none}
+.list li{background:var(--card2);border-radius:12px;padding:10px 12px;font-size:14px}
+.warn{border-left:3px solid var(--red)}.info{border-left:3px solid var(--org)}
+.card.info,.card.warn{border-radius:14px}
+.prog{height:8px;background:#eef0f3;border-radius:5px;overflow:hidden;min-width:60px}.prog i{display:block;height:100%}
+#modal{position:fixed;inset:0;background:#16181d66;display:none;align-items:flex-start;justify-content:center;padding:4vh 12px;z-index:9;overflow:auto;backdrop-filter:blur(2px)}
+#modal.on{display:flex}
+#modal .box{background:var(--card);border-radius:20px;padding:22px;width:min(760px,100%);box-shadow:0 20px 50px #0003}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:14px 0}
+.form label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--mute)}
+.form label.w{grid-column:1/-1}
+.acts{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+#toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--ink);color:#fff;font-weight:500;padding:10px 18px;border-radius:12px;display:none;z-index:10;max-width:90vw}
+.note{font-size:12px;color:var(--mute);margin-top:10px}
+.inp{width:7.5em;min-height:34px;padding:5px 8px;text-align:right}
+.empty{padding:30px;text-align:center;color:var(--mute)}
+
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));background:var(--card);border-radius:18px;padding:14px 6px;margin-bottom:14px;box-shadow:0 1px 2px #00000008}
+.strip>div{padding:2px 16px;border-left:1px solid var(--line)}.strip>div:first-child{border-left:0}
+.strip .l{font-size:13px;color:var(--mute);font-weight:500}.strip .v{font:700 22px/1.3 "Inter";letter-spacing:-.02em;white-space:nowrap}
+.dl{font-size:12px;font-weight:600;margin-left:6px}.dl.up{color:var(--green)}.dl.dn{color:var(--acc)}.dl.eq{color:var(--mute)}
+.lgd{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin:-4px 0 8px}.lgd i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:middle;border:2px solid}
+.lc{width:100%;height:auto;display:block}.lc text{font:13px Inter,sans-serif;fill:#9aa0a9}
+.ringw{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.cols.pc i{max-width:38px}
+@media(max-width:860px){.shell{grid-template-columns:minmax(0,1fr);padding:8px}aside{position:static;min-height:0;padding:10px}nav{flex-direction:row;overflow-x:auto}nav a{flex:none}main{padding:14px}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}.stack td.n{text-align:start}}
+@media(prefers-reduced-motion:no-preference){.row .fl,.cols i{transition:width .4s,height .4s}}
+</style><script src="vendor/supabase.js"></script><script src="config.js"></script><script src="online.js"></script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
+<body>
+<div class="shell">
+<aside>
+ <div class="brand"><div class="logo">K</div><div><b>KPI BPR</b><small id="coname">Sistem Manajemen Kinerja</small></div></div>
+ <nav id="nav"></nav>
+</aside>
+<div class="wrap">
+<div class="sim" id="simbar">Data simulasi: seluruh angka contoh bukan data aktual BPR</div>
+<header>
+ <div class="top">
+  <span class="hello">Selamat datang</span>
+  <label class="ctl">Periode<select id="perSel"></select></label>
+  <label class="ctl" id="meWrap">Masuk sebagai (mode uji coba)<select id="meSel"></select></label>
+  <div class="ctl" id="meName" hidden></div>
+  <button id="bell" aria-label="Notifikasi">Notifikasi <span id="bn" class="n"></span></button>
+ </div>
+</header>
+<main id="view"><div class="empty">Memuat data…</div></main>
+</div>
+</div>
+<div id="modal"><div class="box" id="mbox"></div></div>
+<div id="toast"></div>
+<script>
+{
+/*SEED*/
+const EXTRACFG={simple:false,demo:true,wb:20,calmax:10,steps:2,remind:14,
+ behav:[{k:'kerjasama',name:'Kerja sama',desc:'Membantu rekan dan menjaga koordinasi antarbagian'},{k:'inisiatif',name:'Inisiatif dan inovasi',desc:'Mengusulkan dan menjalankan perbaikan tanpa menunggu perintah'},{k:'disiplin',name:'Disiplin kerja',desc:'Hadir tepat waktu dan menaati jadwal serta aturan kerja'},{k:'integritas',name:'Integritas',desc:'Jujur, menjaga kerahasiaan nasabah, tidak memanipulasi data'},{k:'komunikasi',name:'Komunikasi dan pelayanan',desc:'Santun, jelas dan responsif kepada nasabah dan rekan'}],
+ ibase:{direksi:15000000,pinca:8000000,kabag:6000000,spv:4500000,ao:4000000,col:3500000,teller:3000000,cs:3000000,akt:3500000,hrd:3500000,audit:4000000,admin:3500000},
+ inc:{Istimewa:{pct:150,act:'Penghargaan karyawan terbaik dan prioritas promosi'},'Sangat Baik':{pct:120,act:'Penghargaan tertulis'},Baik:{pct:100,act:'Insentif penuh'},Cukup:{pct:60,act:'Coaching oleh atasan langsung'},Kurang:{pct:25,act:'Program perbaikan kinerja (PIP) 3 bulan'},'Sangat Kurang':{pct:0,act:'Surat peringatan dan PIP sesuai peraturan perusahaan'}}};
+function SEED(){
+ let x=20261215;const rnd=()=>{x=(x*1664525+1013904223)%4294967296;return x/4294967296};
+ const nrm=()=>{let s=0;for(let i=0;i<6;i++)s+=rnd();return (s-3)/1.2};
+ const I={
+  laba:['Pencapaian laba perusahaan','keu','Rp jt','max','Realisasi laba / Target laba × 100%','Akuntansi'],
+  aset:['Pertumbuhan aset','keu','%','max','Pertumbuhan total aset periode berjalan','Akuntansi'],
+  krd_g:['Pertumbuhan kredit','bis','%','max','Pertumbuhan baki debet kredit','Core banking'],
+  dpk_g:['Pertumbuhan DPK','bis','%','max','Pertumbuhan tabungan dan deposito','Core banking'],
+  npl:['Rasio NPL gross','kre','%','min','Kredit bermasalah / Total kredit × 100%','Core banking'],
+  bopo:['BOPO','keu','%','min','Beban operasional / Pendapatan operasional × 100%','Akuntansi'],
+  tks:['Nilai tingkat kesehatan dan profil risiko','pat','nilai','max','Hasil penilaian tingkat kesehatan','Manajemen risiko'],
+  gcg:['Kepatuhan dan tata kelola','pat','nilai','max','Hasil penilaian tata kelola','Kepatuhan',1],
+  sdmdev:['Pengembangan SDM','sdm','%','max','Realisasi program pelatihan / Rencana × 100%','SDM'],
+  krd_cab:['Pencapaian target kredit cabang','bis','Rp jt','max','Realisasi kredit cabang / Target × 100%','Core banking'],
+  dpk_cab:['Pencapaian target DPK cabang','bis','Rp jt','max','Realisasi DPK cabang / Target × 100%','Core banking'],
+  laba_cab:['Pencapaian laba cabang','keu','Rp jt','max','Realisasi laba cabang / Target × 100%','Akuntansi'],
+  tgk:['Penyelesaian tunggakan','kre','Rp jt','max','Nominal tunggakan yang diselesaikan','Core banking'],
+  prod:['Produktivitas karyawan','sdm','%','max','Output pekerjaan / Target pekerjaan','SDM'],
+  sop_audit:['Kepatuhan SOP dan audit','pat','nilai','max','Hasil pemeriksaan SOP dan audit internal','Audit internal',1],
+  puas:['Kepuasan nasabah','lay','nilai','max','Hasil survei kepuasan (skala 100)','Survei'],
+  lap:['Ketepatan laporan','ops','%','max','Laporan selesai sesuai deadline / Total laporan','Atasan langsung'],
+  krd:['Penyaluran kredit','bis','Rp jt','max','Total kredit baru yang dicairkan','Core banking'],
+  lancar:['Kualitas kredit yang disalurkan','kre','%','max','Persentase kredit baru yang tetap lancar','Core banking'],
+  monitor:['Monitoring kredit','ops','kali','max','Jumlah kegiatan monitoring debitur','Laporan kunjungan'],
+  npl_sel:['Penyelesaian kredit bermasalah','kre','Rp jt','max','Kredit bermasalah yang diselesaikan','Core banking'],
+  analisis:['Kualitas analisis kredit','kre','nilai','max','Hasil pemeriksaan kualitas analisis kredit','Komite kredit'],
+  proses:['Kecepatan proses kredit','ops','hari','min','Rata-rata hari dari aplikasi sampai keputusan','Sistem kredit'],
+  sop_krd:['Kepatuhan SOP perkreditan','pat','nilai','max','Hasil pemeriksaan kepatuhan SOP perkreditan','Audit internal',1],
+  debnew:['Penambahan debitur baru','bis','org','max','Jumlah debitur baru yang terealisasi','Core banking'],
+  bayar:['Kelancaran pembayaran debitur','kre','%','max','Debitur membayar tepat waktu / Total debitur','Core banking'],
+  kunj:['Monitoring dan kunjungan debitur','ops','kali','max','Jumlah kunjungan debitur terlaporkan','Laporan kunjungan'],
+  dok:['Kelengkapan dokumen kredit','pat','%','max','Berkas lengkap / Total berkas','Administrasi kredit',1],
+  xsell:['Cross selling produk','bis','produk','max','Jumlah produk tambahan yang terjual','Core banking'],
+  tagih:['Pencapaian target penagihan','kre','Rp jt','max','Realisasi penagihan / Target × 100%','Core banking'],
+  npl_turun:['Penurunan saldo kredit bermasalah','kre','Rp jt','max','Penurunan baki debet kolektibilitas 3–5','Core banking'],
+  kunj_tg:['Jumlah kunjungan penagihan','ops','kali','max','Kunjungan penagihan terlaporkan','Laporan penagihan'],
+  ptp:['Keberhasilan janji bayar (PTP)','kre','%','max','Janji bayar yang ditepati / Total janji bayar','Laporan penagihan'],
+  lap_tg:['Ketepatan laporan penagihan','ops','%','max','Laporan penagihan tepat waktu','Atasan langsung'],
+  bukti:['Kelengkapan bukti penagihan','pat','%','max','Kunjungan dengan bukti lengkap / Total kunjungan','Laporan penagihan'],
+  sop_tg:['Kepatuhan SOP penagihan','pat','nilai','max','Hasil pemeriksaan SOP penagihan','Audit internal',1],
+  akurasi:['Akurasi transaksi','ops','%','max','Transaksi tanpa kesalahan / Total transaksi','Core banking'],
+  cepat:['Kecepatan pelayanan','lay','menit','min','Rata-rata waktu layanan per nasabah','Sistem antrean'],
+  kas:['Selisih saldo kas','ops','kali','min','Jumlah kejadian selisih kas (target nol)','Laporan kas'],
+  sop_trx:['Kepatuhan SOP transaksi','pat','nilai','max','Hasil pemeriksaan SOP transaksi','Audit internal',1],
+  lap_kas:['Ketepatan laporan kas','ops','%','max','Laporan kas tepat waktu','Atasan langsung'],
+  layan:['Pelayanan nasabah','lay','nilai','max','Hasil evaluasi pelayanan (mystery shopping)','Survei'],
+  disiplin:['Kedisiplinan','sdm','%','max','Persentase kehadiran tepat waktu','Absensi'],
+  akdata:['Akurasi data nasabah','ops','%','max','Data nasabah tanpa koreksi / Total input','Core banking'],
+  adm:['Kelengkapan administrasi','ops','%','max','Berkas lengkap / Total berkas','Administrasi'],
+  keluhan:['Penyelesaian keluhan sesuai SLA','lay','%','max','Keluhan selesai sesuai SLA / Total keluhan','Register pengaduan'],
+  akuisisi:['Akuisisi nasabah baru','bis','org','max','Jumlah nasabah/rekening baru','Core banking'],
+  sop:['Kepatuhan SOP','pat','nilai','max','Hasil pemeriksaan kepatuhan SOP','Audit internal',1],
+  lapkeu:['Ketepatan laporan keuangan','ops','%','max','Laporan keuangan tepat waktu dan tanpa koreksi','Akuntansi'],
+  rekon:['Ketepatan rekonsiliasi','ops','%','max','Rekonsiliasi selesai tepat waktu','Akuntansi'],
+  akcatat:['Akurasi pencatatan transaksi','ops','%','max','Jurnal tanpa koreksi / Total jurnal','Akuntansi'],
+  lapreg:['Ketepatan laporan regulasi','pat','%','max','Laporan wajib OJK tepat waktu','Kepatuhan',1],
+  selisih:['Penyelesaian selisih transaksi','ops','%','max','Selisih diselesaikan / Total selisih','Akuntansi'],
+  waktu:['Ketepatan waktu pekerjaan','sdm','%','max','Pekerjaan selesai tepat waktu','Atasan langsung']};
+ const indicators={};for(const[k,v]of Object.entries(I))indicators[k]={name:v[0],cat:v[1],unit:v[2],dir:v[3],formula:v[4],source:v[5],gate:!!v[6]};
+ const T={
+  direksi:[['laba',20,1500],['aset',10,3],['krd_g',10,4],['dpk_g',10,3],['npl',15,4],['bopo',10,85],['tks',10,85],['gcg',10,90],['sdmdev',5,100]],
+  pinca:[['krd_cab',15,2000],['dpk_cab',10,1500],['laba_cab',15,250],['npl',20,4],['tgk',10,150],['prod',10,100],['sop_audit',10,90],['puas',5,85],['lap',5,100]],
+  kabag:[['krd_cab',15,2000],['lancar',20,98],['npl',15,4],['monitor',10,60],['npl_sel',15,100],['analisis',10,90],['proses',5,5],['sop_krd',5,95],['lap',5,100]],
+  ao:[['krd',25,500],['debnew',10,10],['lancar',20,98],['bayar',15,95],['kunj',10,40],['dok',10,100],['lap',5,100],['xsell',5,5]],
+  col:[['tagih',30,250],['tgk',20,120],['npl_turun',15,80],['kunj_tg',10,120],['ptp',10,80],['lap_tg',5,100],['bukti',5,100],['sop_tg',5,95]],
+  teller:[['akurasi',25,99.5],['cepat',15,5],['kas',20,0],['sop_trx',15,95],['lap_kas',10,100],['layan',10,85],['disiplin',5,98]],
+  spv:[['akurasi',20,99.5],['cepat',15,10],['kas',15,1],['keluhan',15,95],['sop_trx',15,95],['lap_kas',10,100],['disiplin',10,98]],
+  hrd:[['sdmdev',25,100],['prod',20,100],['waktu',20,95],['disiplin',15,98],['lapreg',10,100],['sop',10,95]],
+  audit:[['sop_audit',25,90],['gcg',20,90],['waktu',20,95],['lapreg',15,100],['sop',10,95],['sdmdev',10,100]],
+  cs:[['cepat',20,10],['puas',20,85],['akdata',15,99],['adm',15,100],['keluhan',10,95],['akuisisi',10,30],['xsell',5,8],['sop',5,95]],
+  akt:[['lapkeu',25,100],['rekon',20,100],['akcatat',15,99.5],['lapreg',15,100],['selisih',10,100],['sop',10,95],['waktu',5,95]]};
+ const templates={};for(const[k,v]of Object.entries(T))templates[k]={items:v.map(([ind,w,t])=>({ind,w,t}))};
+ const positions={admin:{name:'Administrator Sistem',ord:9},direksi:{name:'Direksi',ord:1},pinca:{name:'Pimpinan Cabang',ord:2},kabag:{name:'Kepala Bagian Kredit',ord:3},spv:{name:'Supervisor Operasional',ord:4},ao:{name:'Account Officer (AO)',ord:5},col:{name:'Collector',ord:6},teller:{name:'Teller',ord:7},cs:{name:'Customer Service',ord:7},akt:{name:'Staf Akuntansi / Keuangan',ord:6},hrd:{name:'Staf SDM',ord:6},audit:{name:'Auditor Internal',ord:5}};
+ const branches={kp:{name:'Kantor Pusat',code:'KP'},ku:{name:'Cabang Utara',code:'KC01'},ks:{name:'Cabang Selatan',code:'KC02'}};
+ const depts={dir:{name:'Direksi'},bis:{name:'Bisnis dan Kredit'},ops:{name:'Operasional dan Pelayanan'},keu:{name:'Keuangan dan Akuntansi'},sdm:{name:'SDM, Kepatuhan dan Audit'}};
+ const E=[['e00','Rina Kartika','kp','sdm','admin','Super Admin',''],['e01','Hendra Wijaya','kp','dir','direksi','Direksi',''],['e02','Sari Lestari','kp','sdm','hrd','HRD','e01'],['e03','Agus Prasetyo','kp','sdm','audit','Auditor','e01'],['e21','Dewi Anggraini','kp','keu','akt','Karyawan','e01'],
+  ['e04','Bambang Santoso','ku','bis','pinca','Kepala Cabang','e01'],['e05','Yudi Hermawan','ku','bis','kabag','Kepala Bagian','e04'],['e06','Fajar Nugroho','ku','bis','ao','Karyawan','e05'],['e07','Putri Maharani','ku','bis','ao','Karyawan','e05'],['e08','Joko Susilo','ku','bis','col','Karyawan','e05'],['e09','Lina Marlina','ku','ops','spv','Supervisor','e04'],['e10','Ayu Wulandari','ku','ops','teller','Karyawan','e09'],['e11','Rizky Ramadhan','ku','ops','cs','Karyawan','e09'],
+  ['e12','Siti Rahmawati','ks','bis','pinca','Kepala Cabang','e01'],['e13','Dedi Kurniawan','ks','bis','kabag','Kepala Bagian','e12'],['e14','Andi Saputra','ks','bis','ao','Karyawan','e13'],['e15','Nur Aini','ks','bis','ao','Karyawan','e13'],['e16','Eko Purnomo','ks','bis','col','Karyawan','e13'],['e17','Wahyu Hidayat','ks','ops','spv','Supervisor','e12'],['e18','Indah Permata','ks','ops','teller','Karyawan','e17'],['e19','Galih Pratama','ks','ops','cs','Karyawan','e17']];
+ const employees={};E.forEach(([id,name,branch,dept,pos,role,boss],i)=>employees[id]={nip:'2019'+String(101+i),name,branch,dept,pos,role,boss});
+ const periods={'2026-q2':{name:'Triwulan II 2026',start:'2026-04-01',end:'2026-06-30',due:'2026-07-10',status:'tutup'},'2026-q3':{name:'Triwulan III 2026',start:'2026-07-01',end:'2026-09-30',due:'2026-10-10',status:'tutup'},'2026-q4':{name:'Triwulan IV 2026',start:'2026-10-01',end:'2026-12-31',due:'2027-01-10',status:'buka'}};
+ const skill={};Object.keys(employees).forEach(k=>skill[k]=0.95+nrm()*0.09);
+ const rd=(v,u)=>u==='%'||u==='nilai'||u==='menit'?Math.round(v*10)/10:Math.round(v);
+ const sheets={};const pk=Object.keys(periods);
+ pk.forEach((p,pi)=>{for(const[eid,e]of Object.entries(employees)){const tp=templates[e.pos];if(!tp)continue;const items={};
+  const growth=1+pi*0.04;
+  tp.items.forEach((it,ii)=>{const ind=indicators[it.ind];let t=it.t;if(ind.unit==='Rp jt')t=Math.round(t*growth/10)*10;
+   const f=Math.max(0.55,skill[eid]+pi*0.012+nrm()*0.09);let r;
+   if(t===0)r=rnd()<0.6?0:Math.ceil(rnd()*2);else if(ind.dir==='min')r=rd(t/f,ind.unit);else if(ind.unit==='%'&&t>=95)r=rd(Math.min(100,t*(f>1?1:Math.max(0.9,f))),'%');else r=rd(t*f,ind.unit);
+   let st='disetujui';if(pi===2){const q=(rnd()+ii*0.04+(skill[eid]-0.93));st=q<0.3?'belum':q<0.55?'diajukan':q<0.8?'diverifikasi':'disetujui';if(e.pos==='direksi')st='diajukan'}
+   const o={w:it.w,t};if(st!=='belum')o.r=r;o.st=st;items[it.ind]=o});
+  sheets[p+'__'+eid]={per:p,emp:eid,tstat:'disetujui',fstat:pi<2?'disahkan':'draft',items}}});
+ const config={main:{company:'BPR Sejahtera (simulasi)',cap:120,gmin:70,gcap:90,pen:10,grades:[{min:110,name:'Istimewa'},{min:100,name:'Sangat Baik'},{min:90,name:'Baik'},{min:80,name:'Cukup'},{min:70,name:'Kurang'},{min:0,name:'Sangat Kurang'}],...EXTRACFG}};
+ return {config,branches,depts,positions,employees,indicators,templates,periods,sheets};
+}
+/*END SEED*/
+const $=s=>document.querySelector(s),V=$('#view');
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const COLS=['config','branches','depts','positions','employees','indicators','templates','periods','sheets','cascade','incentives','imports','linkreq'];
+const AUTH={uid:null,owner:false,user:null,assets:null};
+const S={};COLS.forEach(c=>S[c]={});S.audit=[];S.notif=[];
+const CATS={keu:'Keuangan',bis:'Bisnis dan Pemasaran',kre:'Kualitas Kredit',ops:'Operasional',pat:'Kepatuhan dan Risiko',lay:'Pelayanan Nasabah',sdm:'SDM dan Produktivitas'};
+const ROLES=['Super Admin','Direksi','HRD','Kepala Cabang','Kepala Bagian','Supervisor','Karyawan','Auditor'];
+const ROLEDESC={'Super Admin':'Seluruh konfigurasi aplikasi','Direksi':'Melihat seluruh kinerja, menyetujui target dan mengesahkan nilai akhir','HRD':'Mengelola organisasi, karyawan, master KPI, target dan laporan','Kepala Cabang':'Melihat dan menyetujui kinerja cabangnya','Kepala Bagian':'Mengelola target dan memverifikasi anggota bagiannya','Supervisor':'Memverifikasi realisasi bawahan langsung','Karyawan':'Melihat target dan menginput realisasi KPI','Auditor':'Akses baca laporan dan audit trail'};
+const STL={belum:'Belum diisi',diajukan:'Diajukan',diverifikasi:'Diverifikasi',disetujui:'Disetujui',ditolak:'Ditolak'};
+const DEFCFG={...EXTRACFG,company:'BPR',cap:120,gmin:70,gcap:90,pen:10,grades:[{min:110,name:'Istimewa'},{min:100,name:'Sangat Baik'},{min:90,name:'Baik'},{min:80,name:'Cukup'},{min:70,name:'Kurang'},{min:0,name:'Sangat Kurang'}]};
+const GC=['#16804a','#3fae6c','#5b8def','#f2a93b','#f07a3a','#e0482a'];
+let db=null,mode='loading',canWrite=true,loaded=new Set(),ui={route:'',tab:{},emp:'',q:''};
+const LS={get(k){try{return localStorage.getItem('kpi.'+k)}catch(e){return null}},set(k,v){try{localStorage.setItem('kpi.'+k,v)}catch(e){}}};
+function avg(a){a=a.filter(v=>v!=null);return a.length?a.reduce((x,y)=>x+y,0)/a.length:null}
+const cfgRaw=()=>({...DEFCFG,...(S.config.main||{})});
+const simple=()=>false;
+const cfg=()=>cfgRaw();
+const fmt=(v,d=1)=>v==null||v===''||isNaN(v)?'–':Number(v).toLocaleString('id-ID',{maximumFractionDigits:d});
+const fv=(v,u)=>v==null||v===''?'–':(u==='Rp jt'?'Rp'+fmt(v,0)+' jt':u==='%'?fmt(v,2)+'%':fmt(v,2)+' '+u);
+const now=()=>new Date().toISOString();
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
+const byName=(a,b)=>(a[1].name||'').localeCompare(b[1].name||'');
+const ents=c=>Object.entries(S[c]).sort(byName);
+const empName=id=>S.employees[id]?.name||'–';
+const posName=id=>S.positions[id]?.name||'–';
+const brName=id=>S.branches[id]?.name||'–';
+
+/* ---------- scoring ---------- */
+const nt=v=>v===''||v==null?'':+v;
+function sc(it,ind){if(it==null||it.r==null||it.r===''||it.t===''||it.t==null)return null;const c=cfg(),t=+it.t,r=+it.r;let s;
+ if(!ind||ind.dir!=='min')s=t>0?r/t*100:(r>0?c.cap:100);else if(t===0)s=100-r*c.pen;else s=r<=0?c.cap:t/r*100;
+ return Math.max(0,Math.min(c.cap,s))}
+const BMAP={1:70,2:85,3:95,4:105,5:120},BLBL={1:'Kurang',2:'Cukup',3:'Baik',4:'Sangat baik',5:'Istimewa'};
+function behScore(sh,who='boss'){const b=sh?.beh?.[who];const ks=cfg().behav.map(x=>x.k);if(!b||!ks.length||!ks.every(k=>b[k]))return null;return avg(ks.map(k=>BMAP[b[k]]))}
+function calc(sh){const c=cfg();let sw=0,ss=0,tw=0,all=true,gate=[],cnt={belum:0,diajukan:0,diverifikasi:0,disetujui:0,ditolak:0},below=[];
+ for(const[k,it]of Object.entries(sh?.items||{})){const ind=S.indicators[k];tw+=+it.w||0;cnt[it.st]=(cnt[it.st]||0)+1;if(it.st!=='disetujui')all=false;
+  const s=it.st==='belum'||it.st==='ditolak'?null:sc(it,ind);if(s!=null){sw+=+it.w;ss+=s*it.w;if(s<80)below.push(k)}
+  if(s!=null&&ind?.gate&&s<c.gmin)gate.push(k)}
+ const kpi=sw?ss/sw:null,legacy=sh?.fstat==='disahkan'&&sh.fs==null,wb=(+c.wb||0)/100,bs=behScore(sh);
+ let t=kpi;if(t!=null&&!legacy&&wb>0&&bs!=null)t=t*(1-wb)+bs*wb;
+ const cal=!legacy&&sh?.cal?.d?+sh.cal.d:0;if(t!=null&&cal)t+=cal;
+ if(t!=null&&gate.length)t=Math.min(t,c.gcap);if(t!=null)t=Math.max(0,Math.min(c.cap,t));
+ const needB=!legacy&&wb>0,ready=all&&tw>0&&(!needB||bs!=null);
+ const fin=sh?.fstat==='disahkan'?(sh.fs??t):(ready?t:null);
+ return{prov:t,kpi,bs,cal,needB,fin,ready,cov:tw?sw/tw*100:0,tw,all,gate,cnt,below,score:sh?.fstat==='disahkan'&&sh.fs!=null?sh.fs:t}}
+const GRADES_LIST=()=>[...cfg().grades].sort((a,b)=>b.min-a.min).map((g,i)=>({name:g.name,c:GC[Math.min(i,5)]}));
+function grade(s){if(s==null)return{name:'–',c:'#b9bec7'};const g=[...cfg().grades].sort((a,b)=>b.min-a.min);for(let i=0;i<g.length;i++)if(s>=g[i].min)return{name:g[i].name,c:GC[Math.min(i,5)]};return{name:g[g.length-1].name,c:GC[5]}}
+const gp=s=>{const g=grade(s);return `<span class="pill" style="background:${g.c};color:#fff">${esc(g.name)}</span>`};
+const stp=s=>`<span class="pill st-${esc(s)}">${esc(STL[s]||s)}</span>`;
+const sColor=s=>s==null?'#d7dae0':grade(s).c;
+
+/* ---------- identity & scope ---------- */
+const demoOK=()=>mode!=='db'||cfg().demo!==false||AUTH.owner;
+const linkedEmp=()=>AUTH.uid?Object.keys(S.employees).find(k=>S.employees[k].uid===AUTH.uid):null;
+const me=()=>{const L=linkedEmp();if(demoOK()){const id=LS.get('me');if(S.employees[id])return{id,...S.employees[id]};if(L)return{id:L,...S.employees[L]};const a=Object.entries(S.employees).find(([,e])=>e.role==='Super Admin');return a?{id:a[0],...a[1]}:{id:'',name:'Tamu',role:'Tamu'}}
+ return L?{id:L,...S.employees[L]}:{id:'',name:'Tamu',role:'Tamu'}};
+const role=()=>me().role;
+const is=(...r)=>r.includes(role());
+function subs(id){const out=new Set,st=[id];while(st.length){const x=st.pop();for(const[k,e]of Object.entries(S.employees))if(e.boss===x&&!out.has(k)){out.add(k);st.push(k)}}return out}
+function scope(){const m=me();if(is('Super Admin','HRD','Direksi','Auditor'))return Object.keys(S.employees);
+ if(is('Kepala Cabang'))return Object.keys(S.employees).filter(k=>S.employees[k].branch===m.branch);
+ if(is('Kepala Bagian')){const s=subs(m.id);return Object.keys(S.employees).filter(k=>k===m.id||s.has(k)||(S.employees[k].branch===m.branch&&S.employees[k].dept===m.dept))}
+ if(is('Supervisor'))return [m.id,...subs(m.id)];return [m.id]}
+const per=()=>{let p=ui.per||LS.get('per');if(!S.periods[p]){const ps=periodList();p=(ps.find(([,v])=>v.status==='buka')||ps[ps.length-1]||[''])[0]}return p};
+const periodList=()=>Object.entries(S.periods).sort((a,b)=>(a[1].start||'').localeCompare(b[1].start||''));
+const sheet=(eid,p=per())=>S.sheets[p+'__'+eid];
+const perOpen=(p=per())=>S.periods[p]?.status==='buka';
+const canEditOrg=()=>is('Super Admin','HRD')&&canWrite;
+const canInput=e=>canWrite&&perOpen()&&(e===me().id||is('Super Admin','HRD'));
+const canVerify=(eid)=>{const m=me();return canWrite&&perOpen()&&eid!==m.id&&(S.employees[eid]?.boss===m.id||is('Super Admin'))};
+const canApprove=(eid,it)=>{const m=me(),e=S.employees[eid];if(!canWrite||!perOpen()||!e||eid===m.id||it.vby===m.id)return false;
+ if(is('Super Admin','Direksi'))return true;if(is('Kepala Cabang')&&e.branch===m.branch)return true;
+ const b=S.employees[e.boss];return !!b&&b.boss===m.id};
+const canSetTarget=eid=>canWrite&&perOpen()&&eid!==me().id&&(is('Super Admin','HRD')||(is('Kepala Cabang','Kepala Bagian')&&scope().includes(eid)));
+const canApproveTarget=eid=>{const m=me(),sh=sheet(eid);return canWrite&&perOpen()&&!!sh&&eid!==m.id&&sh.tby!==m.id&&(is('Super Admin','Direksi')||(is('Kepala Cabang')&&S.employees[eid]?.branch===m.branch))};
+const canFinal=eid=>canWrite&&eid!==me().id&&is('Super Admin','Direksi');
+const canCal=eid=>!simple()&&canWrite&&eid!==me().id&&is('Super Admin','HRD','Direksi');
+const canBeh=eid=>canWrite&&perOpen()&&eid!==me().id&&(S.employees[eid]?.boss===me().id||is('Super Admin'));
+
+/* ---------- data layer ---------- */
+function merge(a,b){const o={...(a||{})};for(const[k,v]of Object.entries(b)){o[k]=v&&typeof v==='object'&&!Array.isArray(v)&&o[k]&&typeof o[k]==='object'&&!Array.isArray(o[k])?merge(o[k],v):v}return o}
+async function audit(act,ref,before,after){const e={at:now(),who:me().id,whoName:me().name,role:role(),act,ref,before:before==null?'':JSON.stringify(before).slice(0,600),after:after==null?'':JSON.stringify(after).slice(0,600)};
+ if(db){try{await db.collection('audit').add(e)}catch(err){}}else{S.audit.unshift(e);}}
+async function put(col,id,data,act,{merge:mg=false,log=true}={}){const before=S[col][id];
+ try{if(db){const r=db.doc(col+'/'+id);if(mg&&before)await r.update(data);else await r.set(mg?merge(before,data):data)}
+  else{S[col][id]=mg?merge(before,data):data;queue()}
+  if(log)await audit(act||(before?'Ubah':'Tambah')+' '+col,col+'/'+id,before,data);return true}
+ catch(e){fail(e);return false}}
+async function del(col,id,act){const before=S[col][id];try{if(db)await db.doc(col+'/'+id).delete();else{delete S[col][id];queue()}await audit(act||'Hapus '+col,col+'/'+id,before,null);return true}catch(e){fail(e);return false}}
+function fail(e){if(e?.code==='invalid_argument'&&mode==='db'){canWrite=false;toast('Akun Anda hanya dapat membaca data ini');render()}else if(e?.code==='quota_exceeded')toast('Kapasitas database penuh: hapus data lama di Pengaturan');else toast('Gagal menyimpan: '+(e?.message||e))}
+let qh=0;function queue(){clearTimeout(qh);qh=setTimeout(()=>{const a=document.activeElement;if(a&&V.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)){ui.pending=true;return}render()},60)}
+document.addEventListener('focusout',()=>{if(ui.pending){ui.pending=false;setTimeout(()=>{const a=document.activeElement;if(!(a&&V.contains(a)&&/INPUT|TEXTAREA|SELECT/.test(a.tagName)))render();else ui.pending=true},50)}});
+function loadMemory(msg){mode='memory';const s=SEED();COLS.forEach(c=>S[c]=s[c]||{});ui.memMsg=msg;render()}
+async function boot(){
+ const tm=setTimeout(()=>{if(mode==='loading'){V.innerHTML='<div class="empty">Data belum dapat dijangkau. Menunggu koneksi…</div>'}},10000);
+ let c=null;try{c=window.claude}catch(e){}
+ if(!c||!c.use){clearTimeout(tm);return loadMemory('Halaman dibuka di luar claude.ai: data simulasi berjalan di memori.')}
+ db=await c.use('db');
+ if(!db){clearTimeout(tm);return loadMemory('Database tidak tersedia (masuk ke claude.ai untuk menyimpan data). Data simulasi berjalan di memori.')}
+ const u=await c.use('user');AUTH.user=u;if(u){try{const w=await u.can('data.write');if(w===false)canWrite=false}catch(e){}try{AUTH.uid=await u.id();AUTH.owner=!!(await u.isOwner())}catch(e){}}
+ try{AUTH.assets=await c.use('assets')}catch(e){}
+ mode='db';
+ COLS.forEach(col=>db.collection(col).onSnapshot(snap=>{const o={};snap.docs.forEach(d=>o[d.id]=d.data());S[col]=o;if(!snap.metadata.fromCache){loaded.add(col);if(loaded.size===COLS.length)clearTimeout(tm)}queue()},e=>{loaded.add(col);queue()}));
+ db.collection('audit').orderBy('at','desc').limit(300).onSnapshot(s=>{S.audit=s.docs.map(d=>d.data());queue()},()=>{});
+ db.collection('notif').orderBy('at','desc').limit(500).onSnapshot(s=>{S.notif=s.docs.map(d=>({id:d.id,...d.data()}));queue()},()=>{});
+}
+async function notify(to,title,body,link){if(!to)return;const n={to,at:now(),title,body:body||'',link:link||'',read:false,from:me().id};
+ if(db){try{await db.collection('notif').add(n)}catch(e){}}else{S.notif.unshift({id:newId('n'),...n});queue()}}
+const libs={};function lib(u){return libs[u]||(libs[u]=new Promise((ok,no)=>{const x=document.createElement('script');x.src=u;x.onload=ok;x.onerror=()=>{delete libs[u];no(new Error('Pustaka gagal dimuat, periksa koneksi internet'))};document.head.appendChild(x)}))}
+const LIB={xlsx:'https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js',pdf:'https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js',pdft:'https://cdn.jsdelivr.net/npm/jspdf-autotable@3.8.2/dist/jspdf.plugin.autotable.min.js'};
+async function saveFile(filename,data){let dl=null;try{dl=mode==='db'?await window.claude.use('downloads'):null}catch(e){}
+ if(dl){try{await dl.save({filename,data});toast('File disimpan');return true}catch(e){if(e?.code!=='declined')toast('Gagal mengunduh: '+(e?.message||e?.code));return false}}
+ if(mode==='db'){toast('Unduhan tidak tersedia di tampilan ini');return false}
+ const a=document.createElement('a');a.href=URL.createObjectURL(data instanceof Blob?data:new Blob([data]));a.download=filename;document.body.appendChild(a);a.click();a.remove();return true}
+async function xlsxBlob(sheets){await lib(LIB.xlsx);const wb=XLSX.utils.book_new();sheets.forEach(([n,aoa])=>XLSX.utils.book_append_sheet(wb,XLSX.utils.aoa_to_sheet(aoa),n.slice(0,31)));return new Blob([XLSX.write(wb,{type:'array',bookType:'xlsx'})])}
+async function readSheet(file){await lib(LIB.xlsx);const wb=XLSX.read(await file.arrayBuffer());const ws=wb.Sheets[wb.SheetNames[0]];return XLSX.utils.sheet_to_json(ws,{defval:'',raw:true}).map(r=>{const o={};for(const[k,v]of Object.entries(r))o[String(k).toLowerCase().replace(/[^a-z0-9]/g,'')]=typeof v==='string'?v.trim():v;return o})}
+async function pdfBlob(title,sub,head,rows){await lib(LIB.pdf);await lib(LIB.pdft);const{jsPDF}=window.jspdf;const d=new jsPDF({orientation:head.length>6?'landscape':'portrait'});
+ d.setFontSize(15);d.text(title,14,16);d.setFontSize(9);d.text(sub,14,22);
+ d.autoTable({head:[head],body:rows.map(r=>r.map(v=>typeof v==='number'?fmt(v,2):v??'–')),startY:27,styles:{fontSize:8},headStyles:{fillColor:[11,20,51]}});
+ const n=d.getNumberOfPages();for(let i=1;i<=n;i++){d.setPage(i);d.setFontSize(8);d.text('Halaman '+i+' dari '+n,d.internal.pageSize.getWidth()-40,d.internal.pageSize.getHeight()-8)}
+ return d.output('blob')}
+
+/* ---------- UI helpers ---------- */
+const bars=(rows,max)=>{max=max||Math.max(cfg().cap,...rows.map(r=>r.v||0));return `<div class="rows">${rows.map(r=>`<div class="row"><span title="${esc(r.l)}">${esc(r.l)}</span><div class="tr"><div class="fl" style="width:${Math.max(0,Math.min(100,(r.v||0)/max*100))}%;background:${r.c||sColor(r.v)}"></div><div class="ln" style="left:${100/max*100}%"></div></div><b>${r.t??fmt(r.v)}</b></div>`).join('')||'<div class="mute sm">Belum ada data.</div>'}</div>`};
+const prog=v=>`<div class="prog"><i style="width:${Math.min(100,(v||0)/cfg().cap*100)}%;background:${sColor(v)}"></i></div>`;
+function modal(html){$('#mbox').innerHTML=html;$('#modal').classList.add('on');const f=$('#mbox').querySelector('input,select,textarea,button');f&&f.focus()}
+function closeModal(){$('#modal').classList.remove('on')}
+$('#modal').addEventListener('click',e=>{if(e.target.id==='modal'||e.target.dataset.close!=null)closeModal()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
+function ask(msg,yes){modal(`<h2>Konfirmasi</h2><p>${esc(msg)}</p><div class="acts"><button data-close>Batal</button><button class="p" id="okb">Ya, lanjutkan</button></div>`);$('#okb').onclick=()=>{closeModal();yes()}}
+const opt=(list,sel,blank)=>(blank!=null?`<option value="">${esc(blank)}</option>`:'')+list.map(([k,v])=>`<option value="${esc(k)}"${k===sel?' selected':''}>${esc(v.name??v)}</option>`).join('');
+const tabs=(key,list)=>{const cur=ui.tab[key]||list[0][0];return [cur,`<div class="tabs" role="tablist">${list.map(([k,l])=>`<button data-tab="${key}:${k}" class="${k===cur?'on':''}">${esc(l)}</button>`).join('')}</div>`]};
+
+/* ---------- routes ---------- */
+const R=[
+ ['dasbor','Dashboard',null,vDash],
+ ['organisasi','Organisasi',['Super Admin','HRD','Direksi','Auditor'],vOrg],
+ ['master-kpi','Master KPI',['Super Admin','HRD','Direksi','Auditor'],vMaster],
+ ['lembar','Lembar KPI',null,vLembar],
+ ['verifikasi','Verifikasi',['Super Admin','Direksi','Kepala Cabang','Kepala Bagian','Supervisor'],vVer],
+ ['penilaian','Penilaian',['Super Admin','HRD','Direksi','Kepala Cabang','Kepala Bagian','Supervisor','Auditor'],vNilai],
+ ['insentif','Insentif',['Super Admin','HRD','Direksi','Kepala Cabang','Auditor'],vInsentif],
+ ['impor','Impor data',['Super Admin','HRD'],vImpor],
+ ['laporan','Laporan',['Super Admin','HRD','Direksi','Kepala Cabang','Kepala Bagian','Auditor'],vLap],
+ ['pengaturan','Pengaturan',['Super Admin','HRD','Auditor'],vSet]];
+function tasks(){const m=me(),p=per(),out={real:0,ver:0,app:0,fin:0,tgt:0,beh:0};if(!perOpen())return out;
+ const sh=sheet(m.id);if(sh)for(const it of Object.values(sh.items||{}))if(it.st==='belum'||it.st==='ditolak')out.real++;
+ for(const[sid,s]of Object.entries(S.sheets)){if(s.per!==p)continue;
+  for(const it of Object.values(s.items||{})){if(it.st==='diajukan'&&canVerify(s.emp))out.ver++;if(it.st==='diverifikasi'&&canApprove(s.emp,it))out.app++}
+  if(s.tstat==='usulan'&&canApproveTarget(s.emp))out.tgt++;
+  {const c=calc(s);if(s.fstat!=='disahkan'&&c.ready&&canFinal(s.emp))out.fin++;if(s.fstat!=='disahkan'&&c.all&&c.needB&&c.bs==null&&canBeh(s.emp))out.beh++}}return out}
+function render(){
+ if(mode==='loading')return;
+ const c=cfg();$('#coname').textContent=(c.company||'BPR')+' · Sistem Manajemen Kinerja';$('#simbar').hidden=!(c.uji||/simulasi/i.test(c.company||''));$('#simbar').textContent=c.uji?'Data uji coba: angka target dan realisasi bukan data aktual. Matikan di Pengaturan → Data setelah data asli masuk.':'Data simulasi: seluruh angka contoh bukan data aktual BPR';
+ const ps=periodList();$('#perSel').innerHTML=ps.map(([k,v])=>`<option value="${esc(k)}"${k===per()?' selected':''}>${esc(v.name)}${v.status==='tutup'?' (ditutup)':''}</option>`).join('');
+ const m=me(),dk=demoOK();$('#meWrap').hidden=!dk;$('#meName').hidden=dk;if(!dk)$('#meName').innerHTML=`Masuk sebagai<b>${esc(m.name)}</b>${esc(m.role)}`;
+ const myN=S.notif.filter(n=>n.to===m.id&&!n.read).length+reminders().length;$('#bn').textContent=myN||'';
+ $('#meSel').innerHTML=ROLES.map(r=>{const l=Object.entries(S.employees).filter(([,e])=>e.role===r).sort(byName);return l.length?`<optgroup label="${esc(r)}">${l.map(([k,e])=>`<option value="${esc(k)}"${k===m.id?' selected':''}>${esc(e.name)} · ${esc(posName(e.pos))}</option>`).join('')}</optgroup>`:''}).join('');
+ let rt=(location.hash||'').slice(1)||'dasbor';if(rt==='target'||rt==='realisasi'){ui.tab.lb=rt==='target'&&!is('Karyawan')?'daftar':'lembar';if(rt==='realisasi')ui.emp=me().id;rt='lembar';history.replaceState(null,'','#lembar')}let r=R.find(x=>x[0]===rt);if(!r||(r[2]&&!r[2].includes(role()))){r=R[0];rt='dasbor'}ui.route=rt;
+ const tk=tasks();const badge={lembar:tk.real+tk.tgt,verifikasi:tk.ver+tk.app,penilaian:tk.fin+tk.beh};
+ const SL={dasbor:'Beranda',organisasi:'Karyawan',realisasi:'Isi KPI',verifikasi:'Persetujuan',penilaian:'Hasil penilaian'},HID=['master-kpi','target','insentif','impor'];
+ $('#nav').innerHTML=R.filter(x=>(!x[2]||x[2].includes(role()))&&!(simple()&&HID.includes(x[0])&&x[0]!==rt)).map(x=>`<a href="#${x[0]}" class="${x[0]===rt?'on':''}">${esc(simple()&&SL[x[0]]||x[1])}${badge[x[0]]?`<span class="n">${badge[x[0]]}</span>`:''}</a>`).join('');
+ let pre='';if(mode==='memory')pre+=`<div class="card info" style="margin-bottom:14px">${esc(ui.memMsg)}</div>`;
+ if(!canWrite)pre+=`<div class="card info" style="margin-bottom:14px">Anda membuka aplikasi dengan akses baca saja.</div>`;
+ if(mode==='db'&&!Object.keys(S.employees).length){V.innerHTML=pre+`<div class="card empty"><h2>Database masih kosong</h2><p>Muat data simulasi untuk mencoba aplikasi, lalu ganti dengan data organisasi Anda.</p><button class="p" id="seedBtn">Muat data simulasi</button></div>`;$('#seedBtn').onclick=seedDb;return}
+ if(role()==='Tamu'){$('#nav').innerHTML='';V.innerHTML=pre+vGuest();fillNames();return}
+ if(mode==='db'&&dk&&!AUTH.owner&&cfg().demo!==false)pre+=`<div class="card info" style="margin-bottom:14px">Mode uji coba aktif: siapa pun dapat memilih identitas di menu “Masuk sebagai”. Matikan di Pengaturan → Login setelah akun pegawai ditautkan.</div>`;
+ V.innerHTML=pre+r[3]();if(r[4])r[4]();fillNames();
+}
+async function fillNames(){const els=[...document.querySelectorAll('[data-uid]')];if(!els.length||!AUTH.user)return;try{const ps=await AUTH.user.profiles([...new Set(els.map(e=>e.dataset.uid))]);els.forEach(e=>{e.textContent=ps[e.dataset.uid]?.name||'Akun tanpa nama'})}catch(e){}}
+$('#perSel').onchange=e=>{ui.per=e.target.value;LS.set('per',e.target.value);render()};
+$('#meSel').onchange=e=>{LS.set('me',e.target.value);ui.emp='';render();toast('Masuk sebagai '+empName(e.target.value)+' ('+role()+')')};
+addEventListener('hashchange',render);
+V.addEventListener('click',e=>{const t=e.target.closest('[data-tab]');if(t){const[k,v]=t.dataset.tab.split(':');ui.tab[k]=v;render();return}const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){if(a.tagName==='A')e.preventDefault();ACT[a.dataset.act](a.dataset,a)}});
+V.addEventListener('change',e=>{const a=e.target.closest('[data-chg]');if(a&&CHG[a.dataset.chg])CHG[a.dataset.chg](e.target)});
+const ACT={},CHG={};
+$('#mbox').addEventListener('click',e=>{const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){e.preventDefault();ACT[a.dataset.act](a.dataset,a)}});
+$('#bell').onclick=()=>ACT.bell();
+async function seedDb(){const s=SEED();let n=0;toast('Memuat data simulasi…');for(const c of COLS){for(const[id,d]of Object.entries(s[c]||{})){try{await db.doc(c+'/'+id).set(d);n++}catch(e){fail(e);return}}}await audit('Muat data simulasi','*',null,{docs:n});toast('Data simulasi dimuat: '+n+' dokumen')}
+
+/* ---------- Dashboard ---------- */
+function ring(v,label,size=150){const cap=+cfg().cap||120,f=v==null?0:Math.max(0,Math.min(1,v/cap)),r=60,C=2*Math.PI*r;
+ return `<svg viewBox="0 0 150 150" width="${size}" height="${size}" role="img" aria-label="${esc(label)} ${fmt(v)}"><circle cx="75" cy="75" r="${r}" fill="none" stroke="#eef0f3" stroke-width="12"/>${v==null?"":`<circle cx="75" cy="75" r="${r}" fill="none" stroke="var(--acc)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 75 75)"/>`}<text x="75" y="80" text-anchor="middle" style="font:700 34px Inter,sans-serif;fill:var(--ink)">${fmt(v)}</text><text x="75" y="102" text-anchor="middle" style="font:500 11px Inter,sans-serif;fill:#9aa0a9">${esc(label)}</text></svg>`}
+function delta(c,p,suf=''){if(c==null||p==null)return'';const d=c-p;return `<span class="dl ${d>0.05?'up':d<-0.05?'dn':'eq'}">${d>0?'+':''}${fmt(d)}${suf}</span>`}
+const LCOL=['#e0482a','#5b8def','#9aa0a9','#2e9e8f','#f2a93b'];
+function lineChart(labels,series,H=230){const W=640,L=34,Rr=34,T=14,B=28;const all=series.flatMap(x=>x.vals).filter(v=>v!=null);if(!all.length)return '<p class="mute">Belum ada data.</p>';
+ let lo=Math.floor(Math.min(...all)-3),hi=Math.ceil(Math.max(...all)+3);if(hi-lo<8){lo-=4;hi+=4}
+ const X=i=>L+(labels.length<2?(W-L-Rr)/2:i*(W-L-Rr)/(labels.length-1)),Y=v=>T+(hi-v)/(hi-lo)*(H-T-B);
+ const ticks=[0,1,2,3].map(i=>lo+(hi-lo)*i/3);
+ return `<div class="lgd">${series.map((x,i)=>`<span><i style="border-color:${x.c||LCOL[i]}"></i>${esc(x.name)}</span>`).join('')}</div><svg class="lc" viewBox="0 0 ${W} ${H}" role="img" aria-label="Grafik tren">${ticks.map(t=>`<line x1="${L}" x2="${W-Rr}" y1="${Y(t)}" y2="${Y(t)}" stroke="#eceef1" stroke-dasharray="3 4"/><text x="${L-6}" y="${Y(t)+4}" text-anchor="end">${fmt(t,0)}</text>`).join('')}
+ ${labels.map((l,i)=>`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(l)}</text>`).join('')}
+ ${series.map((x,si)=>{const c=x.c||LCOL[si];const pts=x.vals.map((v,i)=>v==null?null:[X(i),Y(v),v]).filter(Boolean);return `<polyline fill="none" stroke="${c}" stroke-width="${si?2:2.8}" stroke-linejoin="round" stroke-linecap="round" points="${pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' ')}"/>${pts.map(p=>`<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="4" fill="#fff" stroke="${c}" stroke-width="2"><title>${esc(x.name)}: ${fmt(p[2])}</title></circle>`).join('')}`}).join('')}</svg>`}
+function vDash(){const m=me(),p=per(),P=S.periods[p];
+ if(is('Karyawan'))return dashEmp(m.id);
+ const sc_=scope();const sh=sc_.map(k=>sheet(k)).filter(Boolean);const cs=sh.map(calc);
+ const a=avg(cs.map(x=>x.score));const g=grade(a);
+ const items=sh.flatMap(s=>Object.entries(s.items||{}).map(([k,it])=>({s,k,it,v:it.st==='belum'||it.st==='ditolak'?null:sc(it,S.indicators[k])})));
+ const done=items.filter(x=>x.v!=null),hit=done.filter(x=>x.v>=100).length;
+ const pend=items.filter(x=>x.it.st!=='disetujui').length;
+ const title=is('Kepala Cabang')?'Dashboard '+brName(m.branch):is('Kepala Bagian')?'Dashboard bagian '+(S.depts[m.dept]?.name||''):is('Supervisor')?'Dashboard tim '+m.name:'Dashboard '+(is('Direksi')?'Direksi':role());
+ const tk=tasks();
+ const brs=[...new Set(sc_.map(k=>S.employees[k]?.branch))].filter(Boolean);
+ const brRows=brs.map(b=>({l:brName(b),v:avg(sh.filter(s=>S.employees[s.emp]?.branch===b).map(s=>calc(s).score))})).sort((x,y)=>(y.v??-1)-(x.v??-1));
+ const catRows=Object.entries(CATS).map(([k,l])=>{const xs=done.filter(x=>S.indicators[x.k]?.cat===k);return{l,v:avg(xs.map(x=>x.v))}}).filter(r=>r.v!=null);
+ const PL=periodList(),trendL=PL.map(([,pv])=>pv.name.replace('Triwulan','Tw'));
+ const avgP=(pk,f)=>avg(sc_.filter(f||(()=>1)).map(k=>sheet(k,pk)).filter(Boolean).map(s=>calc(s).score));
+ const trendS=[{name:'Semua',vals:PL.map(([pk])=>avgP(pk))},...(brs.length>1?brs.slice(0,4).map(b=>({name:brName(b),vals:PL.map(([pk])=>avgP(pk,k=>S.employees[k]?.branch===b))})):[])];
+ const pi=PL.findIndex(([k])=>k===p),prevAvg=pi>0?avgP(PL[pi-1][0]):null;
+ const rank=sh.map(s=>({s,c:calc(s)})).filter(x=>x.c.score!=null&&x.s.emp!==m.id||x.c.score!=null).sort((x,y)=>y.c.score-x.c.score);
+ const warn=[];sh.forEach(s=>{const c=calc(s);c.gate.forEach(k=>warn.push(`<li class="warn"><b>${esc(empName(s.emp))}</b>: ${esc(S.indicators[k]?.name)} di bawah batas kepatuhan (${fmt(cfg().gmin,0)}), nilai akhir dibatasi ${fmt(cfg().gcap,0)}</li>`));});
+ items.filter(x=>x.v!=null&&x.v<80&&!S.indicators[x.k]?.gate).sort((a,b)=>a.v-b.v).slice(0,8).forEach(x=>warn.push(`<li class="warn"><b>${esc(empName(x.s.emp))}</b>: ${esc(S.indicators[x.k]?.name)} baru ${fmt(x.v)}% dari target</li>`));
+ const todo=[tk.real&&`<li class="info"><a href="#realisasi">${tk.real} indikator Anda belum diisi atau ditolak</a></li>`,tk.ver&&`<li class="info"><a href="#verifikasi">${tk.ver} realisasi menunggu verifikasi Anda</a></li>`,tk.app&&`<li class="info"><a href="#verifikasi">${tk.app} realisasi menunggu persetujuan Anda</a></li>`,tk.tgt&&`<li class="info"><a href="#target">${tk.tgt} usulan target menunggu persetujuan</a></li>`,tk.fin&&`<li class="info"><a href="#penilaian">${tk.fin} penilaian siap disahkan</a></li>`,tk.beh&&`<li class="info"><a href="#penilaian">${tk.beh} bawahan menunggu penilaian perilaku</a></li>`].filter(Boolean);
+ const own=sheet(m.id);
+ return `<div class="bar"><h1>${esc(title)}</h1><span class="mute">${esc(P?.name||'')} · batas input ${esc(P?.due||'–')}</span></div>${simple()&&is('Super Admin','HRD')?guide():''}
+ <div class="strip">
+  <div><div class="l">Rata-rata nilai</div><div class="v">${fmt(a)}${delta(a,prevAvg)}</div></div>
+  <div><div class="l">Indikator tercapai</div><div class="v">${done.length?fmt(hit/done.length*100,0)+'%':'–'}</div></div>
+  <div><div class="l">Realisasi terisi</div><div class="v">${done.length}<span class="dl eq">/ ${items.length}</span></div></div>
+  <div><div class="l">Belum final</div><div class="v">${pend}</div></div>
+  <div><div class="l">Karyawan dinilai</div><div class="v">${sh.length}</div></div>
+  <div><div class="l">Sudah disahkan</div><div class="v">${sh.filter(x=>x.fstat==='disahkan').length}</div></div>
+ </div>
+ <div class="hero" style="grid-template-columns:minmax(0,1.6fr) minmax(0,1fr)">
+  <div class="card"><div class="bar" style="margin-bottom:8px"><h3>Tren nilai KPI</h3><span class="sm mute">rata-rata per periode</span></div>${lineChart(trendL,trendS,320)}</div>
+  <div class="card"><h3>Nilai ${esc(P?.name||'')}</h3><div class="ringw" style="margin-top:10px">${ring(a,'skor rata-rata')}<div><div style="margin-bottom:8px">${gp(a)}</div><div class="sm mute">${prevAvg!=null?'Periode lalu '+fmt(prevAvg)+delta(a,prevAvg):'Belum ada periode sebelumnya'}</div><div class="sm mute" style="margin-top:6px">Nilai sementara dari realisasi yang sudah masuk.</div></div></div>
+   <div class="rows" style="margin-top:16px">${GRADES_LIST().map(gr=>{const n=cs.filter(x=>x.score!=null&&grade(x.score).name===gr.name).length;return `<div class="row"><span>${esc(gr.name)}</span><div class="tr"><div class="fl" style="width:${sh.length?n/sh.length*100:0}%;background:${gr.c}"></div></div><b>${n}</b></div>`}).join('')}</div></div>
+ </div>
+ <div class="grid g2">
+  ${brs.length>1?`<div class="card"><h3>Ranking cabang</h3>${bars(brRows)}<p class="note">Garis tipis = 100% target.</p></div>`:''}
+  <div class="card"><h3>Rata-rata per kategori KPI</h3><div class="cols pc">${(()=>{const mx=Math.max(...catRows.map(r=>r.v));return catRows.map(r=>`<div><b class="sm">${fmt(r.v)}</b><i style="height:${Math.max(8,(r.v-60)/(mx-60||1)*100)}%;background:${r.v===mx?'var(--acc)':'#5b8def'}" title="${esc(r.l)}: ${fmt(r.v)}"></i><span>${esc(r.l.split(' ')[0])}</span></div>`).join('')})()}</div></div>
+  <div class="card"><h3>Perlu tindakan</h3><ul class="list">${todo.join('')||'<li>Tidak ada tugas tertunda untuk Anda.</li>'}</ul>${own?`<p class="note"><a href="#" data-act="myDash">Lihat KPI pribadi saya</a></p>`:''}</div>
+  <div class="card"><h3>Indikator menurun tiga periode berturut-turut</h3>${(()=>{const d=declines(sc_);return d.length?`<ul class="list">${d.slice(0,8).map(x=>`<li class="warn"><b>${esc(empName(x.e))}</b>: ${esc(S.indicators[x.k]?.name)} <span class="sm mute">${x.v.map(v=>fmt(v)).join(' → ')}</span></li>`).join('')}</ul>${d.length>8?`<p class="note">dan ${d.length-8} lainnya</p>`:''}`:'<p class="mute">Tidak ada indikator yang turun terus-menerus.</p>'})()}</div>
+  <div class="card"><h3>Peringatan</h3><ul class="list">${warn.slice(0,10).join('')||'<li>Tidak ada peringatan.</li>'}</ul></div>
+ </div>
+ <div class="card" style="margin-top:14px"><h3>Ranking karyawan</h3><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Nama</th><th>Jabatan</th><th>Kantor</th><th class="n">Nilai</th><th>Predikat</th><th>Kelengkapan</th></tr></thead><tbody>
+ ${rank.map((x,i)=>`<tr class="click" data-act="empDash" data-id="${esc(x.s.emp)}"><td>${i+1}</td><td>${esc(empName(x.s.emp))}</td><td>${esc(posName(S.employees[x.s.emp]?.pos))}</td><td>${esc(brName(S.employees[x.s.emp]?.branch))}</td><td class="n"><b>${fmt(x.c.score)}</b></td><td>${gp(x.c.score)}</td><td>${prog(x.c.cov)}<span class="sm mute">${fmt(x.c.cov,0)}% bobot terisi</span></td></tr>`).join('')}
+ </tbody></table></div><p class="note">Klik nama untuk melihat rincian KPI karyawan. Data yang belum diisi atau ditolak tidak dihitung sebagai nol.</p></div>`}
+function guide(){const p=per(),ks=Object.keys(S.employees).filter(k=>S.employees[k].role!=='Super Admin');
+ const noBoss=ks.filter(k=>!S.employees[k].boss&&S.employees[k].role!=='Direksi').length,noT=ks.filter(k=>!sheet(k)).length;
+ const its=Object.values(S.sheets).filter(x=>x.per===p).flatMap(x=>Object.values(x.items||{}));const kosong=its.filter(i=>i.st==='belum'||i.st==='ditolak').length,tunggu=its.filter(i=>i.st==='diajukan'||i.st==='diverifikasi').length;
+ const siap=Object.values(S.sheets).filter(x=>x.per===p&&x.fstat!=='disahkan'&&calc(x).ready).length,sah=Object.values(S.sheets).filter(x=>x.per===p&&x.fstat==='disahkan').length;
+ const st=[['Data karyawan dan atasannya',ks.length+' karyawan'+(noBoss?', '+noBoss+' belum punya atasan':''),'#organisasi','Kelola karyawan',!noBoss],
+  ['Target KPI tiap karyawan',noT?noT+' karyawan belum punya target':'Semua karyawan sudah punya target','gen','Buat target',!noT],
+  ['Isi realisasi KPI',kosong?kosong+' indikator belum diisi':'Semua indikator sudah diisi','#realisasi','Isi KPI',!kosong],
+  ['Setujui realisasi',tunggu?tunggu+' realisasi menunggu persetujuan':'Tidak ada yang menunggu','#verifikasi','Buka persetujuan',!tunggu],
+  ['Sahkan hasil penilaian',siap?siap+' siap disahkan':sah+' sudah disahkan','#penilaian','Lihat hasil',!siap&&sah>0]];
+ return `<div class="card" style="margin-bottom:16px"><h3>Langkah kerja ${esc(S.periods[p]?.name||'')}</h3><ol class="list" style="counter-reset:x">${st.map(([a,b,h,l,ok],i)=>`<li style="display:flex;gap:12px;align-items:center;flex-wrap:wrap"><span class="pill ${ok?'st-disetujui':'st-diajukan'}">${ok?'Selesai':'Langkah '+(i+1)}</span><span style="margin-right:auto"><b>${esc(a)}</b><br><span class="sm mute">${esc(b)}</span></span>${ok?'':h==='gen'?'<button class="p" data-act="genAll">Buat target dari template</button>':`<a class="btn" href="${h}">${esc(l)}</a>`}</li>`).join('')}</ol></div>`}
+ACT.empDash=d=>{ui.empView=d.id;modal(dashEmp(d.id,true)+`<div class="acts" style="margin-top:14px"><button data-close>Tutup</button></div>`)};
+ACT.myDash=(d)=>{ACT.empDash({id:me().id})};
+function dashEmp(eid,inModal){const e=S.employees[eid]||{},p=per(),sh=sheet(eid),c=calc(sh),P=S.periods[p];
+ const hist=periodList().map(([pk,pv])=>{const s=sheet(eid,pk);const cc=s?calc(s):null;return{l:pv.name,v:cc?.score,st:s?.fstat}});
+ const rows=Object.entries(sh?.items||{}).map(([k,it])=>{const ind=S.indicators[k]||{};const v=it.st==='belum'||it.st==='ditolak'?null:sc(it,ind);
+  return `<tr><td>${esc(ind.name||k)}${ind.gate?' <span class="pill st-belum">kepatuhan</span>':''}<div class="sm mute">${esc(CATS[ind.cat]||'')} · ${ind.dir==='min'?'semakin rendah semakin baik':'semakin tinggi semakin baik'}</div></td><td class="n">${fmt(it.w,0)}%</td><td class="n">${esc(fv(it.t,ind.unit))}</td><td class="n">${esc(fv(it.r,ind.unit))}</td><td class="n"><b>${fmt(v)}</b>${prog(v)}</td><td>${stp(it.st)}${it.src==='corebanking'?`<div class="sm mute">Core banking · ${esc(it.pulled||'')} · ${esc(it.rec||'')}</div>`:''}${it.note?`<div class="sm mute">${esc(it.note)}</div>`:''}${evLinks(it)}${inModal&&it.st==='disetujui'&&sh.fstat!=='disahkan'&&perOpen()&&canWrite&&is('Super Admin','HRD')?`<button class="s" data-act="koreksi" data-s="${esc(p+'__'+eid)}" data-k="${esc(k)}">Koreksi</button>`:''}</td></tr>`}).join('');
+ return `<div class="bar"><div style="margin-right:auto"><${inModal?'h2':'h1'}>${esc(e.name||'')}</${inModal?'h2':'h1'}><div class="mute">${esc(posName(e.pos))} · ${esc(brName(e.branch))} · atasan ${esc(empName(e.boss))}</div></div></div>
+ ${!sh?`<div class="card empty">Belum ada KPI yang ditetapkan untuk periode ${esc(P?.name||'')}.${S.templates[e.pos]?'':' Jabatan ini belum memiliki template KPI.'}</div>`:`
+ <div class="hero"><div class="big"><div class="ringw">${ring(c.score,'nilai KPI')}<div><div class="mute">${c.fin!=null?(sh.fstat==='disahkan'?'Nilai final (disahkan)':'Nilai akhir, menunggu pengesahan'):'Nilai sementara'} · ${esc(P?.name||'')}</div><div style="margin:8px 0">${gp(c.score)}</div><div class="mute sm">${fmt(c.cov,0)}% bobot sudah terisi${(()=>{const PL=periodList(),i=PL.findIndex(([k])=>k===p);const pv=i>0?sheet(eid,PL[i-1][0]):null;return pv?' · periode lalu '+fmt(calc(pv).score)+delta(c.score,calc(pv).score):''})()}</div></div></div>
+  ${c.gate.length?`<div class="card warn" style="background:transparent">Nilai dibatasi maksimum ${fmt(cfg().gcap,0)} karena indikator kepatuhan di bawah ${fmt(cfg().gmin,0)}.</div>`:''}
+  <div class="sm">Komponen: KPI ${fmt(c.kpi)}${c.needB?` · perilaku ${c.bs!=null?fmt(c.bs):'belum dinilai'} (bobot ${fmt(cfg().wb,0)}%)`:''}${c.cal?` · kalibrasi ${c.cal>0?'+':''}${fmt(c.cal)} (${esc(sh.cal?.why||'')})`:''}</div>
+  <div class="sm mute">Status: ${Object.entries(c.cnt).filter(([,n])=>n).map(([k,n])=>`${n} ${STL[k].toLowerCase()}`).join(', ')}. Batas input ${esc(P?.due||'–')}.</div></div>
+  <div class="card"><h3>Histori penilaian</h3>${lineChart(hist.map(h=>h.l.replace('Triwulan','Tw')),[{name:'Nilai KPI',vals:hist.map(h=>h.v)}])}${sh.note?`<h3 style="margin-top:16px">Catatan evaluasi atasan</h3><p>${esc(sh.note)}</p>`:''}</div></div>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Indikator</th><th class="n">Bobot</th><th class="n">Target</th><th class="n">Realisasi</th><th class="n">Nilai</th><th>Status</th></tr></thead><tbody>${rows}</tbody></table></div>
+ ${!inModal&&canInput(eid)?`<p><a class="btn" href="#realisasi">Input realisasi</a></p>`:''}</div>`}`}
+
+/* ---------- Organisasi ---------- */
+const ORGF={branches:[['name','Nama kantor'],['code','Kode'],['addr','Alamat']],depts:[['name','Nama bagian/unit kerja']],positions:[['name','Nama jabatan'],['ord','Urutan level (1 = tertinggi)','number']]};
+function vOrg(){const[t,tb]=tabs('org',[['employees','Karyawan'],['branches','Kantor cabang'],['depts','Bagian / unit kerja'],['positions','Jabatan'],['tree','Struktur organisasi'],['akun','Akun login']]);const ed=canEditOrg();
+ let body='';
+ if(t==='employees'){const q=(ui.q||'').toLowerCase();const l=ents('employees').filter(([,e])=>!q||(e.name+e.nip).toLowerCase().includes(q));
+  body=`<div class="bar"><input id="q" placeholder="Cari nama atau NIP" value="${esc(ui.q||'')}" data-chg="q" style="max-width:300px">${ed?'<button class="p" data-act="editEmp">Tambah karyawan</button>':''}</div>
+  <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>NIP</th><th>Nama</th><th>Jabatan</th><th>Kantor</th><th>Bagian</th><th>Atasan langsung</th><th>Role akses</th><th></th></tr></thead><tbody>
+  ${l.map(([k,e])=>`<tr><td>${esc(e.nip)}</td><td>${esc(e.name)}</td><td>${esc(posName(e.pos))}</td><td>${esc(brName(e.branch))}</td><td>${esc(S.depts[e.dept]?.name||'–')}</td><td>${esc(empName(e.boss))}</td><td>${esc(e.role)}</td><td>${ed?`<button class="s" data-act="editEmp" data-id="${esc(k)}">Ubah</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>`}
+ else if(t==='akun')body=vAkun();
+ else if(t==='tree'){const node=id=>{const ch=Object.entries(S.employees).filter(([,e])=>e.boss===id).sort(byName);return ch.length?`<ul style="list-style:none;padding-left:18px;border-left:1px solid var(--line);margin:6px 0">${ch.map(([k,e])=>`<li style="margin:6px 0"><b>${esc(e.name)}</b> <span class="mute sm">${esc(posName(e.pos))} · ${esc(brName(e.branch))}</span>${node(k)}</li>`).join('')}</ul>`:''};
+  const roots=Object.entries(S.employees).filter(([,e])=>!e.boss||!S.employees[e.boss]).sort(byName);
+  body=`<div class="card">${roots.map(([k,e])=>`<div style="margin-bottom:10px"><b>${esc(e.name)}</b> <span class="mute sm">${esc(posName(e.pos))}</span>${node(k)}</div>`).join('')}</div>`}
+ else{const f=ORGF[t];body=`<div class="bar"><span></span>${ed?`<button class="p" data-act="editOrg" data-c="${t}">Tambah</button>`:''}</div><div class="card"><table class="stack"><thead><tr>${f.map(x=>`<th>${esc(x[1])}</th>`).join('')}<th>Jumlah karyawan</th><th></th></tr></thead><tbody>
+  ${ents(t).map(([k,v])=>`<tr>${f.map(x=>`<td>${esc(v[x[0]])}</td>`).join('')}<td>${Object.values(S.employees).filter(e=>e[{branches:'branch',depts:'dept',positions:'pos'}[t]]===k).length}</td><td>${ed?`<button class="s" data-act="editOrg" data-c="${t}" data-id="${esc(k)}">Ubah</button>`:''}</td></tr>`).join('')}</tbody></table></div>`}
+ return `<div class="bar"><h1>Master organisasi</h1></div>${tb}${body}`}
+CHG.q=t=>{ui.q=t.value;render();const q=$('#q');if(q){q.focus();q.setSelectionRange(q.value.length,q.value.length)}};
+const newId=p=>p+Date.now().toString(36)+Math.floor(Math.random()*1e4).toString(36);
+ACT.editOrg=d=>{const c=d.c,v=S[c][d.id]||{},f=ORGF[c];
+ modal(`<h2>${d.id?'Ubah':'Tambah'} data</h2><form class="form" id="f">${f.map(x=>`<label>${esc(x[1])}<input name="${x[0]}" type="${x[2]||'text'}" value="${esc(v[x[0]]??'')}" ${x[0]==='name'?'required':''}></label>`).join('')}</form><div class="acts">${d.id?'<button class="d" id="delb">Hapus</button>':''}<button data-close>Batal</button><button class="p" id="sv">Simpan</button></div>`);
+ $('#sv').onclick=async()=>{const fd=Object.fromEntries(new FormData($('#f')));if(!fd.name)return toast('Nama wajib diisi');if(fd.ord)fd.ord=+fd.ord;const nid=d.id||newId(c[0]);if(await put(c,nid,{...v,...fd})){closeModal();toast('Tersimpan');if(c==='positions'&&!S.templates[nid]){ui.tplPos=nid;ui.tab.mk='tpl';location.hash='master-kpi';setTimeout(()=>{ui.tplPos=nid;render();toast('Jabatan baru wajib punya template KPI. Lengkapi sekarang.');ACT.editTpl()},600)}}};
+ if(d.id)$('#delb').onclick=()=>{const used=Object.values(S.employees).some(e=>e[{branches:'branch',depts:'dept',positions:'pos'}[c]]===d.id);if(used)return toast('Masih dipakai karyawan, pindahkan dulu');ask('Hapus data ini?',async()=>{await del(c,d.id);toast('Dihapus')})}};
+ACT.editEmp=d=>{const v=S.employees[d.id]||{role:'Karyawan'};
+ modal(`<h2>${d.id?'Ubah':'Tambah'} karyawan</h2><form class="form" id="f"><label>NIP<input name="nip" value="${esc(v.nip||'')}"></label><label>Nama lengkap<input name="name" value="${esc(v.name||'')}" required></label>
+ <label>Kantor<select name="branch">${opt(ents('branches'),v.branch)}</select></label><label>Bagian<select name="dept">${opt(ents('depts'),v.dept)}</select></label>
+ <label>Jabatan<select name="pos">${ents('positions').map(([k,p])=>`<option value="${esc(k)}"${k===v.pos?' selected':''}>${esc(p.name)}${S.templates[k]?'':' (belum ada template KPI)'}</option>`).join('')}</select></label><label>Atasan langsung<select name="boss">${opt(ents('employees').filter(([k])=>k!==d.id),v.boss,'(tidak ada)')}</select></label>
+ <label>Role akses<select name="role">${ROLES.map(r=>`<option${r===v.role?' selected':''}>${r}</option>`).join('')}</select></label></form>
+ <p class="note">Setiap jabatan wajib punya template KPI. Karyawan baru otomatis mendapat target dari template jabatannya. Jika jabatan diubah, sesuaikan targetnya di Lembar KPI.</p><div class="acts">${d.id?'<button class="d" id="delb">Hapus</button>':''}<button data-close>Batal</button><button class="p" id="sv">Simpan</button></div>`);
+ $('#sv').onclick=async()=>{const fd=Object.fromEntries(new FormData($('#f')));if(!fd.name)return toast('Nama wajib diisi');if(fd.role!=='Super Admin'&&!S.templates[fd.pos]){toast('Jabatan '+posName(fd.pos)+' belum punya template KPI. Buat dulu di Master KPI → Template KPI jabatan.');return}const id=d.id||newId('e');if(await put('employees',id,{...v,...fd})){closeModal();toast('Tersimpan');
+  if(!sheet(id)&&perOpen()&&S.templates[fd.pos]&&canSetTarget(id)&&simple()){await put('sheets',per()+'__'+id,fromTpl(id,fd.pos),'Buat target otomatis');toast('Karyawan dan target KPI-nya tersimpan')}
+  else if(!d.id&&!sheet(id)&&perOpen()&&S.templates[fd.pos]&&canSetTarget(id)){if(await put('sheets',per()+'__'+id,fromTpl(id,fd.pos),'Buat target otomatis dari template'))toast('Karyawan tersimpan. Target KPI dibuat dari template dan menunggu persetujuan.')}}};
+ if(d.id)$('#delb').onclick=()=>{if(Object.values(S.employees).some(e=>e.boss===d.id))return toast('Masih menjadi atasan karyawan lain');ask('Hapus karyawan '+v.name+'? Histori penilaiannya tetap tersimpan.',async()=>{await del('employees',d.id);toast('Dihapus')})}};
+
+/* ---------- Master KPI ---------- */
+function vMaster(){const[t,tb]=tabs('mk',[['ind','Indikator KPI'],['tpl','Template KPI jabatan'],['rumus','Metode perhitungan']]);const ed=canEditOrg();let body='';
+ if(t==='ind'){body=`<div class="bar"><span class="mute">${Object.keys(S.indicators).length} indikator dalam 7 kategori</span>${ed?'<button class="p" data-act="editInd">Tambah indikator</button>':''}</div>`+Object.entries(CATS).map(([ck,cl])=>{const l=ents('indicators').filter(([,v])=>v.cat===ck);return l.length?`<div class="card" style="margin-bottom:12px"><h3>${esc(cl)}</h3><div class="scroll"><table class="stack"><thead><tr><th>Indikator</th><th>Rumus / cara pengukuran</th><th>Satuan</th><th>Arah</th><th>Sumber data</th><th></th></tr></thead><tbody>${l.map(([k,v])=>`<tr><td><b>${esc(v.name)}</b>${v.gate?' <span class="pill st-belum">kepatuhan</span>':''}</td><td class="sm">${esc(v.formula)}</td><td>${esc(v.unit)}</td><td>${v.dir==='min'?'↓ rendah lebih baik':'↑ tinggi lebih baik'}</td><td class="sm">${esc(v.source||'')}</td><td>${ed?`<button class="s" data-act="editInd" data-id="${esc(k)}">Ubah</button>`:''}</td></tr>`).join('')}</tbody></table></div></div>`:''}).join('')}
+ else if(t==='tpl'){const pos=ui.tplPos&&S.positions[ui.tplPos]?ui.tplPos:Object.keys(S.templates)[0]||ents('positions')[0]?.[0];ui.tplPos=pos;const tp=S.templates[pos]||{items:[]};const tw=tp.items.reduce((a,b)=>a+(+b.w||0),0);
+  const noT=ents('positions').filter(([k])=>!S.templates[k]&&!(Object.values(S.employees).some(e=>e.pos===k)&&Object.values(S.employees).filter(e=>e.pos===k).every(e=>e.role==='Super Admin')));
+  body=`${noT.length?`<div class="card info" style="margin-bottom:12px"><b>${noT.length} jabatan belum punya template KPI:</b> ${noT.map(([k,v])=>`<a href="#" data-act="pickTpl" data-id="${esc(k)}">${esc(v.name)}</a>`).join(', ')}. Template wajib ada agar karyawan di jabatan itu bisa diberi target.</div>`:''}<div class="bar"><label class="ctl">Jabatan<select data-chg="tplPos">${ents('positions').map(([k,v])=>`<option value="${esc(k)}"${k===pos?' selected':''}>${esc(v.name)}${S.templates[k]?'':' (belum ada template)'}</option>`).join('')}</select></label>${ed?'<button class="p" data-act="editTpl">Ubah template</button>':''}</div>
+  <div class="grid g2"><div class="card"><h3>Indikator dan bobot · total ${fmt(tw,0)}%</h3>${bars(tp.items.map(i=>({l:S.indicators[i.ind]?.name||i.ind,v:+i.w,t:fmt(i.w,0)+'%',c:'#5b8def'})),Math.max(30,...tp.items.map(i=>+i.w)))}</div>
+  <div class="card"><h3>Target bawaan per periode</h3><table><tbody>${tp.items.map(i=>`<tr><td>${esc(S.indicators[i.ind]?.name||i.ind)}</td><td class="n">${esc(fv(i.t,S.indicators[i.ind]?.unit))}</td></tr>`).join('')||'<tr><td class="mute">Belum ada indikator. Jabatan tanpa template tidak dinilai dengan KPI.</td></tr>'}</tbody></table></div></div>
+  <p class="note">Bobot adalah contoh rancangan awal dan dapat diatur sesuai kebijakan Direksi. Saat target periode dibuat, sistem menyalin indikator jabatan secara otomatis.</p>`}
+ else{const c=cfg();body=`<div class="grid g2"><div class="card"><h3>Semakin tinggi semakin baik</h3><p>Nilai = Realisasi ÷ Target × 100</p><p class="mute sm">Contoh: target kredit Rp500 jt, realisasi Rp450 jt → nilai 90.</p></div>
+  <div class="card"><h3>Semakin rendah semakin baik</h3><p>Nilai = Target ÷ Realisasi × 100</p><p class="mute sm">Contoh: target NPL 4%, realisasi 5% → nilai 80. Bila target nol (mis. selisih kas), nilai 100 saat realisasi nol dan berkurang ${fmt(c.pen,0)} poin per kejadian.</p></div>
+  <div class="card"><h3>Nilai akhir berbobot</h3><p>Nilai akhir = Σ (nilai indikator × bobot)</p><p class="mute sm">Setiap indikator dibatasi ${fmt(c.cap,0)} agar satu indikator tidak mendominasi. Indikator yang belum diisi atau belum diverifikasi tidak dihitung sebagai nol: nilai sementara memakai bobot yang sudah terisi.</p></div>
+  <div class="card"><h3>Pengaman risiko dan kepatuhan</h3><p>Jika indikator bertanda kepatuhan bernilai di bawah ${fmt(c.gmin,0)}, nilai akhir dibatasi maksimum ${fmt(c.gcap,0)}.</p><p class="mute sm">Pelanggaran kepatuhan tidak tertutupi oleh tingginya pencapaian bisnis. Batas ini dapat diubah di Pengaturan.</p></div></div>`}
+ return `<div class="bar"><h1>Master KPI</h1></div>${tb}${body}`}
+CHG.tplPos=t=>{ui.tplPos=t.value;render()};ACT.pickTpl=d=>{ui.tplPos=d.id;render()};
+ACT.editInd=d=>{const v=S.indicators[d.id]||{cat:'bis',dir:'max',unit:'%'};
+ modal(`<h2>${d.id?'Ubah':'Tambah'} indikator</h2><form class="form" id="f"><label class="w">Nama indikator<input name="name" value="${esc(v.name||'')}"></label>
+ <label>Kategori<select name="cat">${opt(Object.entries(CATS),v.cat)}</select></label><label>Satuan<input name="unit" value="${esc(v.unit||'')}" list="units"><datalist id="units"><option>%</option><option>Rp jt</option><option>nilai</option><option>org</option><option>kali</option><option>hari</option><option>menit</option></datalist></label>
+ <label>Arah penilaian<select name="dir"><option value="max"${v.dir!=='min'?' selected':''}>Semakin tinggi semakin baik</option><option value="min"${v.dir==='min'?' selected':''}>Semakin rendah semakin baik</option></select></label>
+ <label>Sumber / pemilik data<input name="source" value="${esc(v.source||'')}"></label><label class="w">Rumus / cara pengukuran<textarea name="formula">${esc(v.formula||'')}</textarea></label>
+ <label class="w" style="flex-direction:row;align-items:center;gap:10px"><input type="checkbox" name="gate" ${v.gate?'checked':''}> Indikator kepatuhan (pengaman nilai akhir)</label></form>
+ <div class="acts">${d.id?'<button class="d" id="delb">Hapus</button>':''}<button data-close>Batal</button><button class="p" id="sv">Simpan</button></div>`);
+ $('#sv').onclick=async()=>{const fd=Object.fromEntries(new FormData($('#f')));if(!fd.name)return toast('Nama wajib diisi');fd.gate=!!fd.gate;if(await put('indicators',d.id||newId('i'),fd))closeModal(),toast('Tersimpan')};
+ if(d.id)$('#delb').onclick=()=>{if(Object.values(S.templates).some(t=>t.items.some(i=>i.ind===d.id)))return toast('Masih dipakai di template jabatan');ask('Hapus indikator ini?',async()=>{await del('indicators',d.id);toast('Dihapus')})}};
+function itemEditor(title,items,onSave,extra=''){let rows=items.map(x=>({...x}));
+ const draw=()=>{const tw=rows.reduce((a,b)=>a+(+b.w||0),0);$('#ie').innerHTML=`<div class="scroll"><table><thead><tr><th>Indikator</th><th class="n">Bobot %</th><th class="n">Target</th><th></th></tr></thead><tbody>${rows.map((r,i)=>`<tr><td>${esc(S.indicators[r.ind]?.name||r.ind)} <span class="mute sm">${esc(S.indicators[r.ind]?.unit||'')}</span></td><td class="n"><input class="inp" type="number" step="any" data-i="${i}" data-f="w" value="${esc(r.w)}"></td><td class="n"><input class="inp" type="number" step="any" data-i="${i}" data-f="t" value="${esc(r.t)}"></td><td><button class="s d" data-rm="${i}" aria-label="Hapus">✕</button></td></tr>`).join('')}</tbody></table></div>
+  <div class="bar" style="margin-top:10px"><select id="addInd"><option value="">Tambah indikator…</option>${ents('indicators').filter(([k])=>!rows.some(r=>r.ind===k)).map(([k,v])=>`<option value="${esc(k)}">${esc(v.name)}</option>`).join('')}</select><b style="color:${Math.abs(tw-100)<0.01?'var(--teal)':'var(--red)'}">Total bobot ${fmt(tw,2)}%</b></div>`;
+  $('#ie').querySelectorAll('input').forEach(n=>n.oninput=()=>{rows[n.dataset.i][n.dataset.f]=n.value===''?'':+n.value;const tw2=rows.reduce((a,b)=>a+(+b.w||0),0);const b=$('#ie').querySelector('.bar b');b.textContent='Total bobot '+fmt(tw2,2)+'%';b.style.color=Math.abs(tw2-100)<0.01?'var(--teal)':'var(--red)'});
+  $('#ie').querySelectorAll('[data-rm]').forEach(n=>n.onclick=()=>{rows.splice(+n.dataset.rm,1);draw()});
+  $('#addInd').onchange=e=>{if(e.target.value){rows.push({ind:e.target.value,w:0,t:0});draw()}}};
+ modal(`<h2>${esc(title)}</h2>${extra}<div id="ie"></div><div class="acts" style="margin-top:12px"><button data-close>Batal</button><button class="p" id="sv">Simpan</button></div>`);draw();
+ $('#sv').onclick=async()=>{const tw=rows.reduce((a,b)=>a+(+b.w||0),0);if(Math.abs(tw-100)>0.01)return toast('Total bobot harus 100%');if(rows.some(r=>r.t===''||isNaN(r.t)))return toast('Semua target wajib diisi');if(await onSave(rows))closeModal()}}
+ACT.editTpl=()=>{const pos=ui.tplPos,tp=S.templates[pos]||{items:[]};itemEditor('Template KPI: '+posName(pos),tp.items,async rows=>{const ok=await put('templates',pos,{items:rows.map(r=>({ind:r.ind,w:+r.w,t:nt(r.t)}))},'Ubah template KPI');ok&&toast('Template tersimpan');return ok})};
+
+/* ---------- Target & cascading ---------- */
+function vLembar(){if(is('Karyawan'))return vReal('');const[t,tb]=tabs('lb',[['daftar','Daftar karyawan'],['lembar','Lembar KPI'],['cas','Cascading target']]);
+ if(t==='cas')return `<div class="bar"><h1>Lembar KPI</h1></div>${tb}${vCascade()}`;return t==='lembar'?vReal(tb):vTarget(tb)}
+ACT.openSheet=d=>{ui.emp=d.id;ui.tab.lb='lembar';render();scrollTo(0,0)};
+function vTarget(tb){const p=per();
+ const l=scope().filter(k=>S.employees[k]?.role!=='Super Admin'||sheet(k)).sort((a,b)=>empName(a).localeCompare(empName(b)));
+ const missing=l.filter(k=>!sheet(k)&&canSetTarget(k));
+ return `<div class="bar"><h1>Lembar KPI</h1>${perOpen()&&is('Super Admin','HRD')&&canWrite?'<button data-act="copyTgt">Salin dari periode lain</button>':''}${missing.length?`<button class="p" data-act="genAll">Buat ${missing.length} target dari template</button>`:''}</div>${tb}
+ ${perOpen()?'':'<div class="card info" style="margin-bottom:12px">Periode ini sudah ditutup. Target tidak dapat diubah.</div>'}
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Karyawan</th><th>Jabatan</th><th>Kantor</th><th class="n">Indikator</th><th class="n">Total bobot</th><th>Status target</th><th class="n">Realisasi</th><th></th></tr></thead><tbody>
+ ${l.map(k=>{const e=S.employees[k],sh=sheet(k);const tw=sh?Object.values(sh.items||{}).reduce((a,b)=>a+(+b.w||0),0):0;
+  return `<tr><td>${esc(e.name)}</td><td>${esc(posName(e.pos))}</td><td>${esc(brName(e.branch))}</td><td class="n">${sh?Object.keys(sh.items||{}).length:'–'}</td><td class="n">${sh?fmt(tw,0)+'%':'–'}</td>
+  <td>${!sh?'<span class="pill st-belum">Belum dibuat</span>':sh.tstat==='disetujui'?`<span class="pill st-disetujui">Disetujui</span> <span class="sm mute">${esc(empName(sh.tappr)||'')}</span>`:'<span class="pill st-diajukan">Usulan</span>'}</td><td class="n">${sh?(()=>{const v=Object.values(sh.items||{});return v.filter(i=>i.st&&i.st!=='belum').length+'/'+v.length})():'–'}</td>
+  <td style="white-space:nowrap">${sh?`<button class="s" data-act="openSheet" data-id="${esc(k)}">Buka lembar</button> `:''}${!sh&&canSetTarget(k)?(S.templates[e.pos]?`<button class="s" data-act="genOne" data-id="${esc(k)}">Buat dari template</button>`:`<button class="s" data-act="manualTgt" data-id="${esc(k)}">Susun manual</button>`):''}${sh&&canSetTarget(k)?`<button class="s" data-act="editTgt" data-id="${esc(k)}">Ubah</button> `:''}${sh&&sh.tstat!=='disetujui'&&canApproveTarget(k)?`<button class="s p" data-act="apprTgt" data-id="${esc(k)}">Setujui</button>`:''}</td></tr>`}).join('')||'<tr><td class="mute">Tidak ada karyawan dalam cakupan Anda.</td></tr>'}
+ </tbody></table></div><p class="note">Satu lembar KPI berisi target dan realisasi karyawan untuk satu periode. Alur: HRD atau atasan menyusun target (usulan) → Kepala Cabang atau Direksi menyetujui. Penyusun tidak dapat menyetujui usulannya sendiri. Perubahan setelah disetujui mengembalikan status ke usulan dan tercatat di audit trail.</p></div>`}
+function fromTpl(eid,pos){const tp=S.templates[pos||S.employees[eid]?.pos];if(!tp)return null;const items={};tp.items.forEach(i=>items[i.ind]={w:+i.w,t:nt(i.t),st:'belum'});return{per:per(),emp:eid,tstat:simple()?'disetujui':'usulan',tappr:simple()?'otomatis':'',tby:me().id,fstat:'draft',items}}
+ACT.genOne=async d=>{const s=fromTpl(d.id);if(!s)return toast('Jabatan belum punya template');if(await put('sheets',per()+'__'+d.id,s,'Buat target dari template'))toast('Target dibuat')};
+ACT.manualTgt=d=>itemEditor('Target '+empName(d.id)+' · '+(S.periods[per()]?.name||''),[],async rs=>{const items={};rs.forEach(r=>items[r.ind]={w:+r.w,t:nt(r.t),st:'belum'});const ok=await put('sheets',per()+'__'+d.id,{per:per(),emp:d.id,tstat:simple()?'disetujui':'usulan',tby:me().id,fstat:'draft',items},'Susun target manual');ok&&toast('Target dibuat');return ok},'<p class="mute sm">Pilih indikator dari daftar, isi bobot (total 100%) dan target. Untuk jabatan yang sering dipakai, lebih praktis membuat template di Master KPI.</p>');
+ACT.genAll=()=>{const l=scope().filter(k=>!sheet(k)&&canSetTarget(k)&&S.templates[S.employees[k]?.pos]);ask(`Buat target dari template untuk ${l.length} karyawan pada ${S.periods[per()]?.name}?`,async()=>{for(const k of l)await put('sheets',per()+'__'+k,fromTpl(k),'Buat target dari template');toast(l.length+' target dibuat')})};
+ACT.editTgt=d=>{const sid=per()+'__'+d.id,sh=sheet(d.id);const rows=Object.entries(sh.items||{}).map(([ind,it])=>({ind,w:it.w,t:it.t}));
+ itemEditor('Target '+empName(d.id)+' · '+(S.periods[per()]?.name||''),rows,async rs=>{const items={};rs.forEach(r=>{const old=sh.items?.[r.ind];items[r.ind]={...(old||{st:'belum'}),w:+r.w,t:nt(r.t)}});
+  const ok=await put('sheets',sid,{...sh,items,tstat:'usulan',tby:me().id,tappr:''},'Ubah target dan bobot');ok&&toast('Target tersimpan sebagai usulan');return ok},
+  `<p class="mute sm">Realisasi yang sudah masuk tetap tersimpan. Indikator yang tidak relevan dapat dihapus dari penilaian.</p>`)};
+ACT.apprTgt=async d=>{const sid=per()+'__'+d.id;if(Object.values(sheet(d.id)?.items||{}).some(i=>i.t===''||i.t==null))return toast('Masih ada indikator yang targetnya kosong. Isi dulu lewat Ubah target dan bobot.');if(await put('sheets',sid,{tstat:'disetujui',tappr:me().id,tat:now()},'Setujui target',{merge:true})){toast('Target disetujui');await notify(d.id,'Target KPI disetujui','Target '+(S.periods[per()]?.name||'')+' Anda sudah disetujui.','dasbor')}};
+const CASMAP={krd:'krd_cab'};
+function vCascade(){const p=per();const cand=Object.keys(S.indicators).filter(k=>S.indicators[k].unit==='Rp jt'&&S.indicators[k].dir!=='min'&&Object.values(S.sheets).some(s=>s.per===p&&s.items?.[k]));
+ const ind=cand.includes(ui.casInd)?ui.casInd:(cand.includes('krd')?'krd':cand[0]);ui.casInd=ind;if(!ind)return '<div class="card empty">Belum ada indikator nominal yang dapat diturunkan pada periode ini.</div>';
+ const cd=S.cascade[p+'__'+ind]||{};const brs=ents('branches');const ed=canWrite&&perOpen()&&is('Super Admin','HRD','Direksi');
+ const sum=b=>Object.values(S.sheets).filter(s=>s.per===p&&s.items?.[ind]&&S.employees[s.emp]?.branch===b).reduce((a,s)=>a+(+s.items[ind].t||0),0);
+ const real=b=>Object.values(S.sheets).filter(s=>s.per===p&&s.items?.[ind]&&S.employees[s.emp]?.branch===b).reduce((a,s)=>a+(+s.items[ind].r||0),0);
+ const alloc=Object.values(cd.br||{}).reduce((a,b)=>a+(+b||0),0);
+ return `<div class="bar"><label class="ctl">Indikator<select data-chg="casInd">${cand.map(k=>`<option value="${esc(k)}"${k===ind?' selected':''}>${esc(S.indicators[k].name)}</option>`).join('')}</select></label>
+ <label class="ctl">Target perusahaan (Rp jt)<input id="casTot" type="number" value="${esc(cd.total??'')}" ${ed?'':'disabled'}></label></div>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Kantor</th><th class="n">Alokasi (Rp jt)</th><th class="n">Jumlah target karyawan</th><th class="n">Selisih</th><th class="n">Realisasi</th><th></th></tr></thead><tbody>
+ ${brs.map(([b,v])=>{const a=cd.br?.[b];const s=sum(b);return `<tr><td>${esc(v.name)}</td><td class="n"><input class="inp cas" data-b="${esc(b)}" type="number" value="${esc(a??'')}" ${ed?'':'disabled'}></td><td class="n">${fmt(s,0)}</td><td class="n" style="color:${a!=null&&Math.abs(a-s)>0.5?'var(--org)':'inherit'}">${a!=null?fmt(s-a,0):'–'}</td><td class="n">${fmt(real(b),0)}</td><td>${ed&&a?`<button class="s" data-act="casDist" data-b="${esc(b)}">Bagi rata ke karyawan</button>`:''}</td></tr>`}).join('')}
+ <tr><td><b>Total</b></td><td class="n"><b>${fmt(alloc,0)}</b></td><td class="n"><b>${fmt(brs.reduce((a,[b])=>a+sum(b),0),0)}</b></td><td></td><td class="n"><b>${fmt(brs.reduce((a,[b])=>a+real(b),0),0)}</b></td><td></td></tr></tbody></table></div>
+ ${ed?'<div class="acts" style="margin-top:10px"><button class="p" data-act="casSave">Simpan alokasi</button></div>':''}
+ <p class="note">Target perusahaan dibagi ke kantor cabang, lalu ke karyawan yang memegang indikator ini. ${CASMAP[ind]?'Target “'+esc(S.indicators[CASMAP[ind]]?.name)+'” pimpinan cabang ikut disesuaikan dengan alokasi cabang. ':''}Setiap target turunan menyimpan sumber cascading-nya. ${alloc&&cd.total&&Math.abs(alloc-cd.total)>0.5?`<b style="color:var(--org)">Alokasi cabang (${fmt(alloc,0)}) belum sama dengan target perusahaan (${fmt(cd.total,0)}).</b>`:''}</p></div>`}
+CHG.casInd=t=>{ui.casInd=t.value;render()};
+ACT.casSave=async()=>{const p=per(),ind=ui.casInd,br={};V.querySelectorAll('.cas').forEach(n=>{if(n.value!=='')br[n.dataset.b]=+n.value});if(await put('cascade',p+'__'+ind,{per:p,ind,total:+$('#casTot').value||0,br},'Simpan cascading target'))toast('Alokasi tersimpan')};
+ACT.casDist=d=>{const p=per(),ind=ui.casInd,a=+(S.cascade[p+'__'+ind]?.br?.[d.b]||0);const l=Object.entries(S.sheets).filter(([,s])=>s.per===p&&s.items?.[ind]&&S.employees[s.emp]?.branch===d.b);if(!l.length)return toast('Tidak ada karyawan dengan indikator ini');
+ const each=Math.round(a/l.length);ask(`Tetapkan target ${S.indicators[ind].name} Rp${fmt(each,0)} jt untuk ${l.length} karyawan ${brName(d.b)}? Status target kembali menjadi usulan.`,async()=>{
+  for(const[sid,s]of l)await put('sheets',sid,{items:{[ind]:{t:each,src:'cascade:'+p+'__'+ind}},tstat:'usulan',tby:me().id},'Distribusi cascading',{merge:true});
+  const pi=CASMAP[ind];if(pi)for(const[sid,s]of Object.entries(S.sheets))if(s.per===p&&s.items?.[pi]&&S.employees[s.emp]?.branch===d.b)await put('sheets',sid,{items:{[pi]:{t:a,src:'cascade:'+p+'__'+ind}},tstat:'usulan',tby:me().id},'Distribusi cascading',{merge:true});
+  toast('Target didistribusikan')})};
+
+/* ---------- Realisasi ---------- */
+function vReal(tb){const m=me(),p=per();const admin=!is('Karyawan');
+ const list=admin?[...new Set([m.id,...scope()])].filter(k=>S.employees[k]).sort((a,b)=>empName(a).localeCompare(empName(b))):[m.id];let eid=ui.emp&&list.includes(ui.emp)?ui.emp:(sheet(m.id)?m.id:list[0]);ui.emp=eid;
+ const sh=eid&&sheet(eid);const ed=eid&&canInput(eid);
+ const tw=sh?Object.values(sh.items||{}).reduce((a,b)=>a+(+b.w||0),0):0;
+ return `<div class="bar"><h1>Lembar KPI</h1>${admin?`<label class="ctl">Karyawan<select data-chg="emp">${list.map(k=>`<option value="${esc(k)}"${k===eid?' selected':''}>${esc(empName(k))}</option>`).join('')}</select></label>`:''}</div>${tb}
+ ${!sh?`<div class="card empty"><h2>${esc(empName(eid))} belum punya target KPI untuk ${esc(S.periods[p]?.name||'periode ini')}</h2><p>Target harus dibuat dulu sebelum realisasi dan penilaian dapat diisi.</p>${eid&&canSetTarget(eid)&&S.templates[S.employees[eid]?.pos]?`<button class="p" data-act="genOne" data-id="${esc(eid)}">Buat target dari template ${esc(posName(S.employees[eid]?.pos))}</button>`:eid&&canSetTarget(eid)?`<p class="mute">Jabatan ${esc(posName(S.employees[eid]?.pos))} belum punya template KPI.</p><button class="p" data-act="manualTgt" data-id="${esc(eid)}">Susun target KPI manual</button> <a class="btn" href="#master-kpi">Buat template jabatan</a>`:'<p class="mute">Minta HRD atau atasan Anda membuat target KPI Anda.</p>'}</div>`:`
+ <div class="card" style="margin-bottom:12px"><div class="bar" style="margin:0"><div><b>Target KPI</b> ${sh.tstat==='disetujui'?`<span class="pill st-disetujui">Disetujui</span> <span class="sm mute">${esc(empName(sh.tappr)||'')}</span>`:'<span class="pill st-diajukan">Usulan</span>'} <span class="sm mute">· ${Object.keys(sh.items||{}).length} indikator · total bobot ${fmt(tw,0)}%</span>${Object.values(sh.items||{}).some(i=>i.t===''||i.t==null)?'<div class="sm" style="color:var(--acc)">Sebagian target masih kosong. Isi target sebelum disetujui.</div>':''}</div><div>${perOpen()&&canSetTarget(eid)?`<button class="s" data-act="editTgt" data-id="${esc(eid)}">Ubah target dan bobot</button> `:''}${perOpen()&&sh.tstat!=='disetujui'&&canApproveTarget(eid)?`<button class="s p" data-act="apprTgt" data-id="${esc(eid)}">Setujui target</button>`:''}</div></div></div>
+ ${perOpen()?'':'<div class="card info" style="margin-bottom:12px">Periode ditutup: realisasi terkunci.</div>'}
+ ${sh.tstat!=='disetujui'&&!simple()?'<div class="card info" style="margin-bottom:12px">Target masih berstatus usulan. Realisasi tetap dapat diisi, tetapi nilai akhir menunggu target disetujui.</div>':''}
+ <div class="card"><p class="mute sm" style="margin-top:0">${esc(empName(eid))} · ${esc(S.periods[p]?.name)} · batas input ${esc(S.periods[p]?.due||'–')}. Isi realisasi dan keterangan bukti, lalu ajukan ke atasan (${esc(empName(S.employees[eid]?.boss))}).</p>
+ <div class="scroll"><table class="stack"><thead><tr><th>Indikator</th><th class="n">Bobot</th><th class="n">Target</th><th class="n">Realisasi</th><th>Bukti / keterangan</th><th class="n">Nilai</th><th>Status</th></tr></thead><tbody>
+ ${Object.entries(sh.items||{}).map(([k,it])=>{const ind=S.indicators[k]||{};const open=ed&&['belum','ditolak','diajukan'].includes(it.st);const v=sc(it,ind);
+  return `<tr><td>${esc(ind.name)}<div class="sm mute">${esc(ind.formula||'')}</div></td><td class="n">${fmt(+it.w||0,0)}%</td><td class="n">${esc(fv(it.t,ind.unit))}</td>
+  <td class="n">${open?`<input class="inp rv" type="number" step="any" data-k="${esc(k)}" value="${esc(it.r??'')}" aria-label="Realisasi ${esc(ind.name)}"> <span class="sm mute">${esc(ind.unit)}</span>`:esc(fv(it.r,ind.unit))}</td>
+  <td>${open?`<input class="ev" data-k="${esc(k)}" value="${esc(it.ev||'')}" placeholder="No. dokumen / keterangan bukti" style="width:100%">`:`<span class="sm">${esc(it.ev||'')}</span>`}${evLinks(it)}${open&&AUTH.assets?`<label class="sm" style="cursor:pointer;color:var(--teal)">+ Unggah file bukti (PDF/gambar)<input type="file" accept=".pdf,image/*" data-chg="evFile" data-k="${esc(k)}" hidden></label>`:''}${it.note?`<div class="sm" style="color:var(--acc)">Catatan: ${esc(it.note)}</div>`:''}</td>
+  <td class="n">${fmt(v)}</td><td>${stp(it.st)}${(it.hist||[]).length?`<div class="sm mute"><a href="#" data-act="hist" data-k="${esc(k)}">Histori</a></div>`:''}</td></tr>`}).join('')}
+ </tbody></table></div>${ed?'<div class="acts" style="margin-top:12px"><button class="p" data-act="submitReal">Simpan dan ajukan</button></div>':''}
+ <p class="note">Realisasi yang diajukan masih dapat diubah sampai diverifikasi atasan. Setiap perubahan tercatat di histori.${AUTH.assets?'':' Upload file bukti tersedia saat aplikasi dibuka di claude.ai.'}</p></div>
+ ${eid===m.id&&cfg().wb>0?`<div class="card" style="margin-top:14px"><h3>Penilaian diri (perilaku kerja)</h3><p class="sm mute">Penilaian diri menjadi bahan diskusi dengan atasan. Nilai perilaku yang dihitung adalah penilaian atasan.</p><div id="bself">${behForm(eid,'self')}</div>${perOpen()&&canWrite?'<div class="acts"><button class="p" data-act="behSelf">Simpan penilaian diri</button></div>':''}</div>`:''}`}`}
+CHG.emp=t=>{ui.emp=t.value;render()};
+ACT.hist=d=>{const it=sheet(ui.emp)?.items?.[d.k];modal(`<h2>Histori: ${esc(S.indicators[d.k]?.name)}</h2><ul class="list">${(it?.hist||[]).slice().reverse().map(h=>`<li><b>${esc(STL[h.st]||h.st)}</b> · ${esc(fv(h.r,S.indicators[d.k]?.unit))} · ${esc(empName(h.by))} · <span class="mute sm">${esc(new Date(h.at).toLocaleString('id-ID'))}</span>${h.note?`<div class="sm">${esc(h.note)}</div>`:''}</li>`).join('')}</ul><div class="acts"><button data-close>Tutup</button></div>`)};
+const hpush=(it,o)=>[...(it.hist||[]),{...o,at:now(),by:me().id}].slice(-12);
+ACT.submitReal=async()=>{const eid=ui.emp,sid=per()+'__'+eid,sh=sheet(eid);const items={};let n=0;
+ V.querySelectorAll('.rv').forEach(inp=>{const k=inp.dataset.k,it=sh.items[k];const ev=V.querySelector(`.ev[data-k="${CSS.escape(k)}"]`)?.value||'';if(inp.value==='')return;const r=+inp.value;
+  if(r===+it.r&&it.st==='diajukan'&&ev===(it.ev||''))return;items[k]={r,ev,st:'diajukan',by:me().id,at:now(),note:'',hist:hpush(it,{r,st:'diajukan'})};n++});
+ if(!n)return toast('Tidak ada realisasi baru untuk diajukan');if(await put('sheets',sid,{items},'Ajukan realisasi',{merge:true})){toast(n+' realisasi diajukan');await notify(S.employees[eid]?.boss,'Realisasi menunggu verifikasi',empName(eid)+' mengajukan '+n+' realisasi.','verifikasi')}};
+
+/* ---------- Verifikasi ---------- */
+function vVer(){const p=per();const ver=[],app=[];
+ for(const s of Object.values(S.sheets)){if(s.per!==p)continue;for(const[k,it]of Object.entries(s.items||{})){if(it.st==='diajukan'&&canVerify(s.emp))ver.push({s,k,it});if(it.st==='diverifikasi'&&canApprove(s.emp,it))app.push({s,k,it})}}
+ const tbl=(l,kind)=>l.length?`<div class="scroll"><table class="stack"><thead><tr><th>Karyawan</th><th>Indikator</th><th class="n">Target</th><th class="n">Realisasi</th><th class="n">Nilai</th><th>Bukti</th><th></th></tr></thead><tbody>${l.map(({s,k,it})=>{const ind=S.indicators[k]||{};return `<tr><td>${esc(empName(s.emp))}<div class="sm mute">${esc(posName(S.employees[s.emp]?.pos))}</div></td><td>${esc(ind.name)}</td><td class="n">${esc(fv(it.t,ind.unit))}</td><td class="n">${esc(fv(it.r,ind.unit))}</td><td class="n">${fmt(sc(it,ind))}</td><td class="sm">${esc(it.ev||'')}${evLinks(it)}${it.src==='corebanking'?`<div class="mute">Core banking ${esc(it.pulled||'')} · ${esc(it.rec||'')}</div>`:''}${kind==='app'?`<div class="mute">diverifikasi ${it.vby==='sistem'?'sistem':esc(empName(it.vby))}</div>`:''}</td>
+  <td style="white-space:nowrap"><button class="s p" data-act="${kind}" data-s="${esc(s.per+'__'+s.emp)}" data-k="${esc(k)}">${kind==='ver'&&!simple()?'Verifikasi':'Setujui'}</button> <button class="s d" data-act="rej" data-s="${esc(s.per+'__'+s.emp)}" data-k="${esc(k)}">Tolak</button></td></tr>`}).join('')}</tbody></table></div>`:'<div class="mute">Tidak ada antrean.</div>';
+ return `<div class="bar"><h1>Verifikasi dan persetujuan</h1></div>
+ <div class="card" style="margin-bottom:14px"><div class="bar"><h3>${simple()?'Realisasi menunggu persetujuan Anda':'Menunggu verifikasi atasan langsung'} · ${ver.length}</h3>${ver.length?`<button data-act="bulk" data-kind="ver">${simple()?'Setujui semua':'Verifikasi semua'}</button>`:''}</div>${tbl(ver,'ver')}</div>
+ ${simple()&&!app.length?'':`<div class="card"><div class="bar"><h3>Menunggu persetujuan · ${app.length}</h3>${app.length?'<button data-act="bulk" data-kind="app">Setujui semua</button>':''}</div>${tbl(app,'app')}</div>`}
+ <p class="note">${+cfg().steps===1?'Alur satu tingkat: karyawan mengajukan → atasan langsung memverifikasi sekaligus menyetujui → Direksi mengesahkan nilai akhir.':'Approval berjenjang: karyawan mengajukan → atasan langsung memverifikasi → kepala bagian/cabang menyetujui → Direksi mengesahkan nilai akhir di menu Penilaian.'} Alur dapat diubah di Pengaturan → Penilaian. Tidak ada pengguna yang dapat memverifikasi atau menyetujui realisasinya sendiri, dan penyetuju harus berbeda dari pemverifikasi.</p>`}
+async function stepItem(sid,k,st,note){const sh=S.sheets[sid],it=sh.items[k];if(st==='diverifikasi'&&+cfg().steps===1)st='disetujui';const o={st,note:note||'',hist:hpush(it,{r:it.r,st,note})};if(st==='diverifikasi'||(+cfg().steps===1&&st==='disetujui'&&it.st==='diajukan')){o.vby=me().id;o.vat=now()}if(st==='disetujui'){o.aby=me().id;o.aat=now()}
+ const ok=await put('sheets',sid,{items:{[k]:o}},{diverifikasi:'Verifikasi realisasi',disetujui:'Setujui realisasi',ditolak:'Tolak realisasi'}[st],{merge:true});
+ if(ok&&st==='ditolak')await notify(sh.emp,'Realisasi ditolak',(S.indicators[k]?.name||k)+': '+note,'realisasi');return ok}
+ACT.ver=async d=>{if(await stepItem(d.s,d.k,'diverifikasi'))toast('Diverifikasi')};
+ACT.app=async d=>{if(await stepItem(d.s,d.k,'disetujui'))toast('Disetujui')};
+ACT.rej=d=>{modal(`<h2>Tolak realisasi</h2><p>${esc(empName(S.sheets[d.s]?.emp))} · ${esc(S.indicators[d.k]?.name)}</p><label class="mute sm">Alasan penolakan (wajib)<textarea id="rn"></textarea></label><div class="acts" style="margin-top:12px"><button data-close>Batal</button><button class="p" id="okr">Tolak dan kembalikan</button></div>`);
+ $('#okr').onclick=async()=>{const n=$('#rn').value.trim();if(!n)return toast('Isi alasan penolakan');closeModal();if(await stepItem(d.s,d.k,'ditolak',n))toast('Dikembalikan ke karyawan')}};
+ACT.bulk=d=>{const p=per(),l=[];for(const[sid,s]of Object.entries(S.sheets)){if(s.per!==p)continue;for(const[k,it]of Object.entries(s.items||{})){if(d.kind==='ver'&&it.st==='diajukan'&&canVerify(s.emp))l.push([sid,k]);if(d.kind==='app'&&it.st==='diverifikasi'&&canApprove(s.emp,it))l.push([sid,k])}}
+ ask(`${d.kind==='ver'?'Verifikasi':'Setujui'} ${l.length} realisasi sekaligus?`,async()=>{for(const[sid,k]of l)await stepItem(sid,k,d.kind==='ver'?'diverifikasi':'disetujui');toast(l.length+' realisasi diproses')})};
+
+/* ---------- Penilaian ---------- */
+function vNilai(){const p=per();const nos=scope().filter(k=>!sheet(k)&&S.templates[S.employees[k]?.pos]);const l=scope().map(k=>({k,s:sheet(k)})).filter(x=>x.s).map(x=>({...x,c:calc(x.s)})).sort((a,b)=>(b.c.score??-1)-(a.c.score??-1));
+ const dist={};l.forEach(x=>{const g=grade(x.c.score).name;dist[g]=(dist[g]||0)+1});
+ return `<div class="bar"><h1>Penilaian dan ranking</h1><span class="mute">${esc(S.periods[p]?.name||'')}</span></div>
+ <div class="grid g2" style="margin-bottom:14px"><div class="card"><h3>Sebaran predikat</h3>${bars(cfg().grades.slice().sort((a,b)=>b.min-a.min).map((g,i)=>({l:g.name,v:dist[g.name]||0,t:String(dist[g.name]||0),c:GC[Math.min(i,5)]})),Math.max(1,...Object.values(dist)))}</div>
+ <div class="card"><h3>Ranking unit kerja</h3>${bars([...new Set(l.map(x=>S.employees[x.k]?.dept))].map(dp=>({l:S.depts[dp]?.name||'–',v:avg(l.filter(x=>S.employees[x.k]?.dept===dp).map(x=>x.c.score))})).sort((a,b)=>(b.v??0)-(a.v??0)))}</div></div>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Karyawan</th><th>Kantor</th><th class="n">Nilai</th><th>Predikat</th><th>Kelengkapan</th><th>Status</th><th></th></tr></thead><tbody>
+ ${l.map((x,i)=>`<tr><td>${i+1}</td><td><a href="#" data-act="empDash" data-id="${esc(x.k)}">${esc(empName(x.k))}</a><div class="sm mute">${esc(posName(S.employees[x.k]?.pos))}</div></td><td>${esc(brName(S.employees[x.k]?.branch))}</td><td class="n"><b>${fmt(x.c.score)}</b>${x.c.gate.length?'<div class="sm" style="color:var(--org)">dibatasi kepatuhan</div>':''}</td><td>${gp(x.c.score)}</td>
+  <td>${prog(x.c.cov)}<span class="sm mute">${x.c.cnt.disetujui} dari ${Object.keys(x.s.items||{}).length} disetujui</span></td>
+  <td>${x.s.fstat==='disahkan'?`<span class="pill st-disetujui">Disahkan</span><div class="sm mute">${esc(empName(x.s.fby)||'')}</div>`:x.c.ready?'<span class="pill st-diverifikasi">Siap disahkan</span>':x.c.all&&x.c.needB&&x.c.bs==null?'<span class="pill st-diajukan">Menunggu nilai perilaku</span>':'<span class="pill st-belum">Dalam proses</span>'}${x.c.needB?`<div class="sm mute">KPI ${fmt(x.c.kpi)} · perilaku ${x.c.bs!=null?fmt(x.c.bs):'–'}${x.c.cal?' · kalibrasi '+(x.c.cal>0?'+':'')+fmt(x.c.cal):''}</div>`:''}</td>
+  <td style="white-space:nowrap">${x.s.fstat!=='disahkan'&&x.c.ready&&canFinal(x.k)?`<button class="s p" data-act="final" data-id="${esc(x.k)}">Sahkan</button> `:''}${x.s.fstat!=='disahkan'&&x.c.needB&&canBeh(x.k)?`<button class="s" data-act="behBoss" data-id="${esc(x.k)}">Nilai perilaku</button> `:''}${x.s.fstat!=='disahkan'&&canCal(x.k)&&x.c.score!=null?`<button class="s" data-act="cal" data-id="${esc(x.k)}">Kalibrasi</button> `:''}${(S.employees[x.k]?.boss===me().id||is('Super Admin'))&&canWrite?`<button class="s" data-act="noteEval" data-id="${esc(x.k)}">Catatan</button>`:''}</td></tr>`).join('')}
+ </tbody></table></div>${nos.length?`<div class="card info" style="margin:0 0 14px"><b>${nos.length} karyawan belum punya target periode ini</b> sehingga belum bisa dinilai: ${nos.map(k=>esc(empName(k))).join(', ')}. ${nos.some(canSetTarget)?'<button class="s p" data-act="genAll">Buat target dari template</button>':''}</div>`:''}<p class="note">Nilai disahkan disimpan beserta predikatnya, sehingga perubahan rumus atau kategori nilai di kemudian hari tidak mengubah histori.</p></div>`}
+ACT.final=d=>{const sid=per()+'__'+d.id,c=calc(sheet(d.id));ask(`Sahkan nilai akhir ${empName(d.id)}: ${fmt(c.score)} (${grade(c.score).name})?`,async()=>{if(await put('sheets',sid,{fstat:'disahkan',fs:Math.round(c.score*100)/100,fg:grade(c.score).name,fby:me().id,fat:now()},'Sahkan nilai akhir',{merge:true})){toast('Nilai disahkan');await notify(d.id,'Hasil penilaian disahkan','Nilai akhir '+(S.periods[per()]?.name||'')+' Anda: '+fmt(c.score)+' ('+grade(c.score).name+').','dasbor')}})};
+ACT.noteEval=d=>{const sid=per()+'__'+d.id;modal(`<h2>Catatan evaluasi atasan</h2><p class="mute">${esc(empName(d.id))}</p><textarea id="ne">${esc(sheet(d.id)?.note||'')}</textarea><div class="acts" style="margin-top:12px"><button data-close>Batal</button><button class="p" id="okn">Simpan</button></div>`);$('#okn').onclick=async()=>{if(await put('sheets',sid,{note:$('#ne').value},'Catatan evaluasi',{merge:true}))closeModal(),toast('Catatan tersimpan')}};
+
+/* ---------- Laporan ---------- */
+function repData(){const t=ui.tab.lap||'emp';const ps=periodList();const sc_=scope();
+ if(t==='emp'){const head=['NIP','Nama','Jabatan','Kantor',...ps.map(([,v])=>v.name),'Perubahan vs periode sebelumnya','Predikat '+(S.periods[per()]?.name||'')];
+  const rows=sc_.filter(k=>ps.some(([pk])=>sheet(k,pk))).sort((a,b)=>empName(a).localeCompare(empName(b))).map(k=>{const e=S.employees[k];return[e.nip,e.name,posName(e.pos),brName(e.branch),...ps.map(([pk])=>{const s=sheet(k,pk);return s?calc(s).score:null}),(()=>{const i=ps.findIndex(([pk])=>pk===per());const a=sheet(k)&&calc(sheet(k)).score,b=i>0&&sheet(k,ps[i-1][0])?calc(sheet(k,ps[i-1][0])).score:null;return a!=null&&b!=null?a-b:null})(),grade(sheet(k)?calc(sheet(k)).score:null).name]});return{head,rows,num:ps.map((_,i)=>4+i).concat([4+ps.length])}}
+ if(t==='br'||t==='pos'||t==='dept'){const key={br:'branch',pos:'pos',dept:'dept'}[t],names={br:brName,pos:posName,dept:x=>S.depts[x]?.name||'–'}[t];const groups=[...new Set(sc_.map(k=>S.employees[k]?.[key]))].filter(Boolean);
+  const head=[{br:'Kantor',pos:'Jabatan',dept:'Bagian'}[t],'Jumlah karyawan',...ps.map(([,v])=>v.name)];
+  return{head,rows:groups.map(g=>{const ks=sc_.filter(k=>S.employees[k]?.[key]===g);return[names(g),ks.length,...ps.map(([pk])=>avg(ks.map(k=>sheet(k,pk)).filter(Boolean).map(s=>calc(s).score)))]}),num:[1,...ps.map((_,i)=>2+i)]}}
+ const p=per();const head=['Nama','Kantor','Indikator','Kategori','Satuan','Bobot %','Target','Realisasi','Nilai','Status'];const rows=[];
+ sc_.forEach(k=>{const s=sheet(k);if(!s)return;for(const[ik,it]of Object.entries(s.items||{})){const ind=S.indicators[ik]||{};rows.push([empName(k),brName(S.employees[k]?.branch),ind.name,CATS[ind.cat],ind.unit,it.w,it.t,it.r??null,it.st==='belum'||it.st==='ditolak'?null:sc(it,ind),STL[it.st]])}});return{head,rows,num:[5,6,7,8]}}
+function vLap(){const[t,tb]=tabs('lap',[['emp','KPI individu dan perbandingan periode'],['br','KPI per kantor'],['dept','KPI per bagian'],['pos','KPI per jabatan'],['det','Pencapaian target rinci']]);const{head,rows,num}=repData();
+ return `<div class="bar"><h1>Laporan</h1><button data-act="copy">Salin tabel</button><button data-act="csv">CSV</button><button data-act="repXls">Excel</button><button class="p" data-act="repPdf">PDF</button></div>${tb}
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr>${head.map((h,i)=>`<th class="${num.includes(i)?'n':''}">${esc(h)}</th>`).join('')}</tr></thead><tbody>${rows.map(r=>`<tr>${r.map((v,i)=>`<td class="${num.includes(i)?'n':''}">${esc(typeof v==='number'?fmt(v,2):v??'–')}</td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="note">${rows.length} baris · cakupan sesuai hak akses ${esc(role())}. Unduh sebagai Excel atau PDF untuk dicetak.</p></div>`}
+const repTitle=()=>({emp:'KPI individu',br:'KPI per kantor',dept:'KPI per bagian',pos:'KPI per jabatan',det:'Pencapaian target rinci'}[ui.tab.lap||'emp']);
+ACT.repXls=async()=>{try{const{head,rows}=repData();await saveFile('laporan-kpi-'+(ui.tab.lap||'emp')+'-'+per()+'.xlsx',await xlsxBlob([[repTitle(),[head,...rows.map(r=>r.map(v=>typeof v==='number'?Math.round(v*100)/100:v??''))]]]));await audit('Unduh laporan Excel','laporan/'+(ui.tab.lap||'emp'),null,null)}catch(e){toast(e.message)}};
+ACT.repPdf=async()=>{try{const{head,rows}=repData();toast('Menyiapkan PDF…');await saveFile('laporan-kpi-'+(ui.tab.lap||'emp')+'-'+per()+'.pdf',await pdfBlob('Laporan '+repTitle()+' · '+(cfg().company||''),(S.periods[per()]?.name||'')+' · dicetak '+new Date().toLocaleString('id-ID')+' oleh '+me().name+(String(cfg().company).includes('simulasi')?' · DATA SIMULASI':''),head,rows));await audit('Unduh laporan PDF','laporan/'+(ui.tab.lap||'emp'),null,null)}catch(e){toast(e.message)}};
+const toCsv=()=>{const{head,rows}=repData();const q=v=>{v=v==null?'':typeof v==='number'?String(Math.round(v*100)/100).replace('.',','):String(v);return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};return '﻿'+[head,...rows].map(r=>r.map(q).join(';')).join('\n')};
+ACT.csv=async()=>{if(await saveFile('laporan-kpi-'+(ui.tab.lap||'emp')+'-'+per()+'.csv',toCsv()))await audit('Unduh laporan CSV','laporan/'+(ui.tab.lap||'emp'),null,null)};
+ACT.copy=async()=>{const{head,rows}=repData();const txt=[head,...rows].map(r=>r.map(v=>typeof v==='number'?fmt(v,2):v??'').join('\t')).join('\n');try{await navigator.clipboard.writeText(txt);toast('Tabel disalin, tempel ke Excel')}catch(e){modal(`<h2>Salin tabel</h2><textarea style="min-height:300px">${esc(txt)}</textarea><div class="acts"><button data-close>Tutup</button></div>`)}};
+
+/* ---------- Pengaturan ---------- */
+function vSet(){const[t,tb]=tabs('set',is('Auditor')?[['audit','Audit trail'],['akses','Hak akses']]:[['periode','Periode'],['nilai','Penilaian dan alur'],['perilaku','Perilaku kerja'],['insentif','Insentif'],['login','Login'],['akses','Hak akses'],['audit','Audit trail'],['data','Backup dan data']]);const ed=canWrite&&is('Super Admin');const c=cfg();const dis=ed?'':'disabled';let body='';
+ if(t==='mode')body=`<div class="card"><h3>${simple()?'Mode sederhana sedang aktif':'Mode lengkap sedang aktif'}</h3>
+  <p>Mode sederhana cocok untuk mulai memakai aplikasi. Yang berubah:</p><ul><li>Menu hanya: Beranda, Karyawan, Isi KPI, Persetujuan, Hasil penilaian, Laporan, Pengaturan.</li><li>Persetujuan cukup satu kali oleh atasan langsung.</li><li>Target dibuat otomatis dari template jabatan dan langsung berlaku.</li><li>Nilai akhir = nilai KPI saja (tanpa penilaian perilaku dan kalibrasi).</li></ul>
+  <p class="sm mute">Fitur lengkap tetap tersimpan dan bisa dibuka kapan saja: <a href="#master-kpi">Master KPI</a> · <a href="#target">Target dan cascading</a> · <a href="#insentif">Insentif</a> · <a href="#impor">Impor Excel dan core banking</a>.</p>
+  ${ed?`<button class="p" data-act="togSimple">${simple()?'Ganti ke mode lengkap':'Ganti ke mode sederhana'}</button>`:''}</div>`;
+ if(t==='periode')body=`<div class="bar"><span></span>${ed?'<button data-act="genPer">Buat periode otomatis</button><button class="p" data-act="editPer">Tambah periode</button>':''}</div><div class="card"><table class="stack"><thead><tr><th>Periode</th><th>Mulai</th><th>Selesai</th><th>Batas input</th><th>Status</th><th></th></tr></thead><tbody>${periodList().map(([k,v])=>`<tr><td>${esc(v.name)}</td><td>${esc(v.start)}</td><td>${esc(v.end)}</td><td>${esc(v.due||'')}</td><td>${v.status==='buka'?'<span class="pill st-diajukan">Berjalan</span>':'<span class="pill st-belum">Ditutup</span>'}</td><td style="white-space:nowrap">${ed?`<button class="s" data-act="editPer" data-id="${esc(k)}">Ubah</button> <button class="s" data-act="togPer" data-id="${esc(k)}">${v.status==='buka'?'Tutup':'Buka kembali'}</button>`:''}</td></tr>`).join('')}</tbody></table><p class="note">Mendukung periode bulanan, triwulan, semester atau tahunan. Target tahunan dapat dipecah ke periode lebih pendek lewat Target dan bobot → Salin dari periode lain. Periode ditutup mengunci target dan realisasi.</p></div>`;
+ if(t==='nilai')body=`<div class="grid g2"><div class="card"><h3>Kategori nilai (predikat)</h3><table><thead><tr><th>Nilai minimum</th><th>Predikat</th></tr></thead><tbody>${c.grades.slice().sort((a,b)=>b.min-a.min).map((g,i)=>`<tr><td><input class="inp gmin" type="number" value="${esc(g.min)}" ${dis}></td><td><input class="gname" value="${esc(g.name)}" ${dis} style="width:100%"></td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h3>Aturan perhitungan dan alur</h3><form class="form" id="cf"><label>Nama perusahaan<input name="company" value="${esc(c.company)}" ${dis}></label><label>Batas maksimum nilai per indikator<input name="cap" type="number" value="${esc(c.cap)}" ${dis}></label><label>Batas minimum indikator kepatuhan<input name="gmin" type="number" value="${esc(c.gmin)}" ${dis}></label><label>Nilai akhir maksimum bila kepatuhan di bawah batas<input name="gcap" type="number" value="${esc(c.gcap)}" ${dis}></label><label>Pengurang per kejadian (target nol)<input name="pen" type="number" value="${esc(c.pen)}" ${dis}></label><label>Batas kalibrasi (± poin)<input name="calmax" type="number" value="${esc(c.calmax)}" ${dis}></label>
+  <label>Alur persetujuan realisasi<select name="steps" ${dis}><option value="2"${+c.steps!==1?' selected':''}>Dua tingkat: verifikasi lalu persetujuan</option><option value="1"${+c.steps===1?' selected':''}>Satu tingkat: verifikasi atasan langsung</option></select></label><label>Pengingat mulai (hari sebelum batas input)<input name="remind" type="number" value="${esc(c.remind)}" ${dis}></label></form></div></div>
+  ${ed?'<div class="acts" style="margin-top:12px"><button class="p" data-act="saveCfg">Simpan pengaturan</button></div>':''}`;
+ if(t==='perilaku')body=`<div class="card"><form class="form" id="bfm"><label>Bobot perilaku kerja pada nilai akhir (%)<input name="wb" type="number" min="0" max="50" value="${esc(c.wb)}" ${dis}></label></form><p class="sm mute">Nilai akhir = nilai KPI × ${fmt(100-c.wb,0)}% + nilai perilaku × ${fmt(c.wb,0)}%. Isi 0 untuk menilai KPI saja.</p>
+  <table><thead><tr><th>Aspek</th><th>Deskripsi rubrik</th></tr></thead><tbody>${c.behav.map((b,i)=>`<tr><td><input class="bname" value="${esc(b.name)}" ${dis} style="width:100%"></td><td><input class="bdesc" value="${esc(b.desc)}" ${dis} style="width:100%"></td></tr>`).join('')}</tbody></table>
+  <p class="note">Skala 1–5: 1 Kurang (70), 2 Cukup (85), 3 Baik (95), 4 Sangat baik (105), 5 Istimewa (120). Karyawan mengisi penilaian diri di halaman Input realisasi; atasan langsung mengisi penilaian di halaman Penilaian.</p>${ed?'<div class="acts"><button class="p" data-act="saveBeh">Simpan</button></div>':''}</div>`;
+ if(t==='insentif')body=`<div class="grid g2"><div class="card"><h3>Persentase insentif dan tindak lanjut per predikat</h3><table><thead><tr><th>Predikat</th><th class="n">% insentif</th><th>Reward / punishment</th></tr></thead><tbody>${c.grades.slice().sort((a,b)=>b.min-a.min).map(g=>`<tr><td>${esc(g.name)}</td><td class="n"><input class="inp ipct" data-g="${esc(g.name)}" type="number" value="${esc(c.inc?.[g.name]?.pct??0)}" ${dis}></td><td><input class="iact" data-g="${esc(g.name)}" value="${esc(c.inc?.[g.name]?.act||'')}" ${dis} style="width:100%"></td></tr>`).join('')}</tbody></table></div>
+  <div class="card"><h3>Insentif dasar per jabatan (Rp per periode)</h3><table><tbody>${ents('positions').map(([k,v])=>`<tr><td>${esc(v.name)}</td><td class="n"><input class="inp ibase" data-p="${esc(k)}" type="number" value="${esc(c.ibase?.[k]??0)}" ${dis} style="width:10em"></td></tr>`).join('')}</tbody></table></div></div>${ed?'<div class="acts" style="margin-top:12px"><button class="p" data-act="saveInc">Simpan aturan insentif</button></div>':''}`;
+ if(t==='login')body=`<div class="card"><h3>Mode login</h3><p>${c.demo!==false?'<b>Mode uji coba aktif.</b> Semua orang yang membuka aplikasi dapat memilih identitas mana pun di menu “Masuk sebagai”.':'<b>Login per akun aktif.</b> Setiap orang masuk sebagai karyawan yang ditautkan ke akun email-nya. Akun yang belum ditautkan hanya dapat mengirim permintaan tautan.'}</p>
+  <p class="sm mute">${Object.values(S.employees).filter(e=>e.uid).length} dari ${Object.keys(S.employees).length} karyawan sudah ditautkan. Kelola di Organisasi → Akun login. Pemilik aplikasi selalu dapat beralih identitas untuk keperluan administrasi.</p>
+  ${ed?`<button class="${c.demo!==false?'p':'d'}" data-act="togDemo">${c.demo!==false?'Aktifkan login per akun':'Kembali ke mode uji coba'}</button>`:''}
+  <p class="note">Hak akses menu, cakupan data dan alur persetujuan ditegakkan oleh aplikasi berdasarkan role karyawan. Untuk pengamanan setingkat sistem perbankan (misalnya SSO kantor, enkripsi, dan pemisahan hak di tingkat database), aplikasi perlu dipasang di server BPR.</p></div>`;
+ if(t==='akses')body=`<div class="card"><table class="stack"><thead><tr><th>Role</th><th>Hak akses utama</th><th>Pengguna</th></tr></thead><tbody>${ROLES.map(r=>`<tr><td><b>${esc(r)}</b></td><td>${esc(ROLEDESC[r])}</td><td>${Object.values(S.employees).filter(e=>e.role===r).length}</td></tr>`).join('')}</tbody></table><p class="note">Role diatur per karyawan di menu Organisasi. Pengguna tidak dapat memverifikasi, menyetujui, mengkalibrasi atau mengesahkan data miliknya sendiri.</p></div>`;
+ if(t==='audit')body=`<div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Waktu</th><th>Pengguna</th><th>Aktivitas</th><th>Data</th><th>Sebelum</th><th>Sesudah</th></tr></thead><tbody>${S.audit.slice(0,300).map(a=>`<tr><td class="sm">${esc(new Date(a.at).toLocaleString('id-ID'))}</td><td>${esc(a.whoName)}<div class="sm mute">${esc(a.role)}</div></td><td>${esc(a.act)}</td><td class="sm">${esc(a.ref)}</td><td class="sm mute"><code>${esc((a.before||'').slice(0,140))}</code></td><td class="sm"><code>${esc((a.after||'').slice(0,140))}</code></td></tr>`).join('')||'<tr><td class="mute">Belum ada aktivitas.</td></tr>'}</tbody></table></div><p class="note">Merekam siapa mengubah target, realisasi, bobot, nilai dan persetujuan, beserta nilai sebelum dan sesudah. Menampilkan 300 aktivitas terbaru.</p>${is('Super Admin','Auditor')?'<button data-act="auditXls">Unduh audit trail (Excel)</button>':''}</div>`;
+ if(t==='data')body=`<div class="grid g2">${cfgRaw().uji?`<div class="card"><h3>Data uji coba</h3><p>Lembar KPI saat ini berisi angka uji coba. Setelah data asli masuk, matikan penanda ini agar spanduk uji coba hilang.</p><button data-act="ujiOff">Matikan penanda uji coba</button></div>`:''}<div class="card"><h3>Backup</h3><p>Unduh seluruh data (organisasi, master KPI, periode, penilaian, insentif, pengaturan) sebagai satu file JSON. Simpan di tempat aman.</p><button class="p" data-act="backup">Unduh backup</button></div>
+  <div class="card"><h3>Pulihkan dari backup</h3><p>Data dalam file backup akan menimpa data dengan kode yang sama. Data lain yang tidak ada di file tetap tersimpan.</p>${ed?'<label class="btn" style="display:inline-flex;align-items:center">Pilih file backup<input type="file" accept=".json" data-chg="restore" hidden></label>':''}</div>
+  <div class="card"><h3>Data simulasi</h3><p>Seluruh data contoh di aplikasi ini adalah data simulasi. Memuat ulang akan menimpa master organisasi, master KPI, periode dan penilaian dengan data contoh awal.</p>${ed&&mode==='db'?'<button class="d" data-act="reseed">Muat ulang data simulasi</button>':''}</div></div>`;
+ return `<div class="bar"><h1>Pengaturan</h1></div>${tb}${body}`}
+ACT.saveCfg=async()=>{const fd=Object.fromEntries(new FormData($('#cf')));const gm=[...V.querySelectorAll('.gmin')].map(n=>+n.value),gn=[...V.querySelectorAll('.gname')].map(n=>n.value);
+ const o={...cfgRaw(),company:fd.company,cap:+fd.cap||120,gmin:+fd.gmin,gcap:+fd.gcap,pen:+fd.pen,calmax:+fd.calmax||0,steps:+fd.steps||2,remind:+fd.remind||14,grades:gm.map((m,i)=>({min:m,name:gn[i]}))};if(await put('config','main',o,'Ubah pengaturan penilaian'))toast('Pengaturan tersimpan')};
+ACT.saveBeh=async()=>{const wb=+new FormData($('#bfm')).get('wb');if(isNaN(wb)||wb<0||wb>50)return toast('Bobot perilaku 0–50%');const n=[...V.querySelectorAll('.bname')].map(x=>x.value),d=[...V.querySelectorAll('.bdesc')].map(x=>x.value);
+ const o={...cfgRaw(),wb,behav:cfgRaw().behav.map((b,i)=>({...b,name:n[i]||b.name,desc:d[i]||''}))};if(await put('config','main',o,'Ubah pengaturan perilaku kerja'))toast('Tersimpan')};
+ACT.saveInc=async()=>{const inc={},ibase={};V.querySelectorAll('.ipct').forEach(x=>{inc[x.dataset.g]={pct:+x.value||0,act:V.querySelector(`.iact[data-g="${CSS.escape(x.dataset.g)}"]`).value}});V.querySelectorAll('.ibase').forEach(x=>ibase[x.dataset.p]=+x.value||0);
+ if(await put('config','main',{...cfgRaw(),inc,ibase},'Ubah aturan insentif'))toast('Aturan insentif tersimpan')};
+ACT.ujiOff=async()=>{if(await put('config','main',{...cfgRaw(),uji:false},'Matikan penanda data uji coba'))toast('Penanda uji coba dimatikan')};
+ACT.togSimple=async()=>{const on=simple();if(await put('config','main',{...cfgRaw(),simple:!on},on?'Ganti ke mode lengkap':'Ganti ke mode sederhana'))toast(on?'Mode lengkap aktif':'Mode sederhana aktif')};
+ACT.togDemo=()=>{const on=cfg().demo!==false;ask(on?'Aktifkan login per akun? Karyawan yang akunnya belum ditautkan tidak dapat melihat data.':'Kembali ke mode uji coba? Semua orang dapat memilih identitas mana pun.',async()=>{if(await put('config','main',{...cfgRaw(),demo:!on},on?'Aktifkan login per akun':'Aktifkan mode uji coba'))toast('Mode login diubah')})};
+ACT.auditXls=async()=>{try{await saveFile('audit-trail.xlsx',await xlsxBlob([['Audit',[['Waktu','Pengguna','Role','Aktivitas','Data','Sebelum','Sesudah'],...S.audit.map(a=>[a.at,a.whoName,a.role,a.act,a.ref,a.before,a.after])]]]))}catch(e){toast(e.message)}};
+ACT.backup=async()=>{const o={app:'kpi-bpr',version:2,at:now(),data:{}};COLS.forEach(c=>o.data[c]=S[c]);if(await saveFile('backup-kpi-'+today()+'.json',JSON.stringify(o)))await audit('Unduh backup','*',null,null)};
+CHG.restore=async inp=>{const f=inp.files[0];if(!f)return;let o;try{o=JSON.parse(await f.text())}catch(e){return toast('File backup tidak valid')}if(o?.app!=='kpi-bpr'||!o.data)return toast('Ini bukan file backup aplikasi KPI');
+ const n=Object.values(o.data).reduce((a,c)=>a+Object.keys(c||{}).length,0);ask(`Pulihkan ${n} data dari backup tanggal ${String(o.at).slice(0,10)}?`,async()=>{let k=0;toast('Memulihkan…');for(const c of COLS)for(const[id,d]of Object.entries(o.data[c]||{})){if(!d||typeof d!=='object')continue;if(db){try{await db.doc(c+'/'+id).set(d);k++}catch(e){fail(e);return}}else{S[c][id]=d;k++}}queue();await audit('Pulihkan backup',f.name,null,{docs:k});toast(k+' data dipulihkan')})};
+ACT.genPer=()=>{const y=new Date().getFullYear()+1;modal(`<h2>Buat periode otomatis</h2><form class="form" id="f"><label>Tahun<input name="y" type="number" value="${y}"></label><label>Jenis periode<select name="k"><option value="m">Bulanan (12)</option><option value="q" selected>Triwulan (4)</option><option value="s">Semester (2)</option><option value="y">Tahunan (1)</option></select></label><label>Batas input (hari setelah periode berakhir)<input name="due" type="number" value="10"></label></form><div class="acts"><button data-close>Batal</button><button class="p" id="sv">Buat</button></div>`);
+ $('#sv').onclick=async()=>{const fd=Object.fromEntries(new FormData($('#f')));const Y=+fd.y,n={m:12,q:4,s:2,y:1}[fd.k],len=12/n;const BL=['Januari','Februari','Maret','April','Mei','Juni','Juli','Agustus','September','Oktober','November','Desember'],R=['I','II','III','IV'];
+  const pad=x=>String(x).padStart(2,'0'),ds=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());let k=0;
+  for(let i=0;i<n;i++){const st=new Date(Y,i*len,1),en=new Date(Y,(i+1)*len,0),du=new Date(Y,(i+1)*len,0+(+fd.due||10));const name=fd.k==='m'?BL[i]+' '+Y:fd.k==='q'?'Triwulan '+R[i]+' '+Y:fd.k==='s'?'Semester '+(i+1)+' '+Y:'Tahun '+Y;
+   const id=Y+'-'+fd.k+(i+1);if(S.periods[id])continue;await put('periods',id,{name,start:ds(st),end:ds(en),due:ds(du),status:'buka'},'Buat periode otomatis',{log:false});k++}
+  await audit('Buat periode otomatis',String(Y),null,{n:k});closeModal();toast(k+' periode dibuat')}};
+ACT.copyTgt=()=>{const ps=periodList().filter(([k])=>k!==per());modal(`<h2>Salin target dari periode lain</h2><p class="mute sm">Ke: ${esc(S.periods[per()]?.name||'')}. Indikator, bobot dan target disalin untuk karyawan yang belum punya target di periode ini.</p><form class="form" id="f"><label>Dari periode<select name="src">${opt(ps,ps[ps.length-1]?.[0])}</select></label><label>Faktor pengali target nominal<input name="f" type="number" step="any" value="1"></label></form><p class="note">Gunakan faktor untuk memecah target: dari tahunan ke triwulan isi 0,25; ke bulanan isi 0,0833. Faktor berlaku untuk satuan nominal (Rp jt, org, kali, produk); target persentase dan nilai tidak berubah.</p><div class="acts"><button data-close>Batal</button><button class="p" id="sv">Salin</button></div>`);
+ $('#sv').onclick=async()=>{const fd=Object.fromEntries(new FormData($('#f')));const f=+String(fd.f).replace(',','.')||1,p=per();const src=Object.values(S.sheets).filter(x=>x.per===fd.src&&S.employees[x.emp]&&!sheet(x.emp));let k=0;
+  for(const x of src){const items={};for(const[i,it]of Object.entries(x.items||{})){const u=S.indicators[i]?.unit;const nom=['Rp jt','org','kali','produk'].includes(u);items[i]={w:+it.w,t:nom?Math.round(+it.t*f*100)/100:+it.t,st:'belum'}}await put('sheets',p+'__'+x.emp,{per:p,emp:x.emp,tstat:'usulan',tby:me().id,fstat:'draft',items},'',{log:false});k++}
+  await audit('Salin target dari '+fd.src,p,null,{n:k,f});closeModal();toast(k+' target disalin sebagai usulan')}};
+ACT.editPer=d=>{const v=S.periods[d.id]||{status:'buka'};modal(`<h2>${d.id?'Ubah':'Tambah'} periode</h2><form class="form" id="f"><label class="w">Nama periode<input name="name" value="${esc(v.name||'')}" placeholder="mis. Triwulan I 2027"></label><label>Mulai<input type="date" name="start" value="${esc(v.start||'')}"></label><label>Selesai<input type="date" name="end" value="${esc(v.end||'')}"></label><label>Batas input realisasi<input type="date" name="due" value="${esc(v.due||'')}"></label></form><div class="acts"><button data-close>Batal</button><button class="p" id="sv">Simpan</button></div>`);
+ $('#sv').onclick=async()=>{const fd=Object.fromEntries(new FormData($('#f')));if(!fd.name||!fd.start)return toast('Nama dan tanggal mulai wajib');const id=d.id||('p'+fd.start.replace(/-/g,''));if(await put('periods',id,{...v,...fd},'Simpan periode'))closeModal(),toast('Periode tersimpan')}};
+ACT.togPer=async d=>{const v=S.periods[d.id];if(await put('periods',d.id,{...v,status:v.status==='buka'?'tutup':'buka'},v.status==='buka'?'Tutup periode':'Buka periode'))toast('Status periode diubah')};
+ACT.reseed=()=>ask('Muat ulang seluruh data simulasi? Data yang ada akan ditimpa.',seedDb);
+
+
+/* ---------- Notifikasi & pengingat ---------- */
+function reminders(){const m=me(),p=per(),P=S.periods[p],out=[];if(!P||!perOpen()||!m.id)return out;
+ const days=Math.ceil((new Date(P.due+'T23:59:59')-new Date())/864e5);const sh=sheet(m.id);
+ if(sh){const n=Object.values(sh.items||{}).filter(i=>i.st==='belum'||i.st==='ditolak').length;if(n&&days<=(+cfg().remind||14))out.push({title:days<0?'Batas input realisasi terlewat':'Batas input realisasi '+days+' hari lagi',body:n+' indikator Anda belum diisi atau perlu diperbaiki ('+P.name+', batas '+P.due+').',link:'realisasi'})}
+ const tk=tasks();if(tk.ver+tk.app&&days<=(+cfg().remind||14))out.push({title:'Antrean verifikasi',body:(tk.ver+tk.app)+' realisasi menunggu tindakan Anda.',link:'verifikasi'});
+ if(tk.beh)out.push({title:'Penilaian perilaku kerja',body:tk.beh+' bawahan menunggu penilaian perilaku dari Anda.',link:'penilaian'});
+ if(tk.fin)out.push({title:'Pengesahan nilai akhir',body:tk.fin+' penilaian siap disahkan.',link:'penilaian'});
+ return out}
+ACT.bell=()=>{const m=me();const mine=S.notif.filter(n=>n.to===m.id).slice(0,60),rem=reminders();
+ modal(`<div class="bar"><h2>Notifikasi</h2>${mine.some(n=>!n.read)?'<button class="s" data-act="readAll">Tandai semua dibaca</button>':''}</div>
+ <h3 style="margin:6px 0 8px">Pengingat</h3><ul class="list">${rem.map(r=>`<li class="info"><b>${esc(r.title)}</b><div class="sm">${esc(r.body)} <a href="#${esc(r.link)}" data-close>Buka</a></div></li>`).join('')||'<li>Tidak ada pengingat.</li>'}</ul>
+ <h3 style="margin:16px 0 8px">Pemberitahuan</h3><ul class="list">${mine.map(n=>`<li class="${n.read?'':'warn'}"><b>${esc(n.title)}</b> <span class="sm mute">${esc(new Date(n.at).toLocaleString('id-ID'))}</span><div class="sm">${esc(n.body)}${n.link?` <a href="#${esc(n.link)}" data-close>Buka</a>`:''}</div></li>`).join('')||'<li>Belum ada pemberitahuan.</li>'}</ul>
+ <p class="note">Notifikasi tampil di dalam aplikasi. Pengiriman email atau WhatsApp memerlukan server pengirim milik BPR dan belum tersedia di versi ini.</p><div class="acts"><button data-close>Tutup</button></div>`)};
+ACT.readAll=async()=>{const l=S.notif.filter(n=>n.to===me().id&&!n.read);for(const n of l){if(db){try{await db.doc('notif/'+n.id).update({read:true})}catch(e){}}else n.read=true}closeModal();render();toast('Semua notifikasi ditandai dibaca')};
+
+/* ---------- Login / tautan akun ---------- */
+function vGuest(){const req=AUTH.uid&&S.linkreq[AUTH.uid];
+ return `<div class="card" style="max-width:640px;margin:20px auto"><h1>Selamat datang</h1><p>Akun Anda belum ditautkan ke data karyawan ${esc(cfg().company||'')}. Pilih nama Anda lalu kirim permintaan. Administrator atau HRD akan menyetujuinya.</p>
+ ${!AUTH.uid?'<p class="mute">Silakan masuk terlebih dahulu.</p>':req?`<div class="card info">Permintaan terkirim untuk <b>${esc(empName(req.emp))}</b>. Menunggu persetujuan.</div>`:`<div class="bar"><select id="claimSel">${opt(ents('employees').filter(([,e])=>!e.uid),'','Pilih nama Anda…')}</select><button class="p" data-act="claim">Kirim permintaan</button></div>`}</div>`}
+ACT.claim=async()=>{const emp=$('#claimSel').value;if(!emp)return toast('Pilih nama Anda');try{if(db)await db.doc('linkreq/'+AUTH.uid).set({emp,at:now()});toast('Permintaan terkirim');const adm=Object.entries(S.employees).filter(([,e])=>e.role==='Super Admin'||e.role==='HRD').map(([k])=>k);for(const a of adm)await notify(a,'Permintaan tautan akun','Ada akun yang meminta ditautkan ke '+empName(emp)+'.','organisasi')}catch(e){fail(e)}};
+function vAkun(){const ed=canEditOrg();const reqs=Object.entries(S.linkreq);
+ return `${reqs.length?`<div class="card" style="margin-bottom:14px"><h3>Permintaan tautan akun · ${reqs.length}</h3><table class="stack"><thead><tr><th>Akun</th><th>Mengaku sebagai</th><th>Waktu</th><th></th></tr></thead><tbody>${reqs.map(([u,r])=>`<tr><td><span data-uid="${esc(u)}">…</span></td><td>${esc(empName(r.emp))}</td><td class="sm">${esc(new Date(r.at).toLocaleString('id-ID'))}</td><td style="white-space:nowrap">${ed?`<button class="s p" data-act="linkOk" data-u="${esc(u)}">Setujui</button> <button class="s d" data-act="linkNo" data-u="${esc(u)}">Tolak</button>`:''}</td></tr>`).join('')}</tbody></table></div>`:''}
+ <div class="card"><h3>Akun login karyawan</h3><div class="scroll"><table class="stack"><thead><tr><th>Karyawan</th><th>Role</th><th>Akun login (email)</th><th></th></tr></thead><tbody>${ents('employees').map(([k,e])=>`<tr><td>${esc(e.name)}<div class="sm mute">${esc(posName(e.pos))}</div></td><td>${esc(e.role)}</td><td>${e.uid?`<span data-uid="${esc(e.uid)}">…</span>`:'<span class="mute">Belum ditautkan</span>'}</td><td>${ed?(e.uid?`<button class="s" data-act="unlink" data-id="${esc(k)}">Lepas</button>`:`<button class="s" data-act="linkPick" data-id="${esc(k)}">Tautkan</button>`):''}</td></tr>`).join('')}</tbody></table></div>
+ <p class="note">Setiap karyawan mendaftar dan masuk dengan email miliknya sendiri, lalu aplikasi menampilkan menu dan data sesuai role-nya. Karyawan yang belum ditautkan dapat mengirim permintaan sendiri saat pertama kali membuka aplikasi.</p></div>`}
+ACT.linkOk=async d=>{const r=S.linkreq[d.u];if(!r)return;if(Object.values(S.employees).some(e=>e.uid===d.u))return toast('Akun ini sudah ditautkan ke karyawan lain');if(await put('employees',r.emp,{uid:d.u},'Tautkan akun login',{merge:true})){await del('linkreq',d.u,'Setujui permintaan tautan');await notify(r.emp,'Akun Anda aktif','Akun login Anda sudah ditautkan. Silakan muat ulang aplikasi.','dasbor');toast('Akun ditautkan')}};
+ACT.linkNo=async d=>{if(await del('linkreq',d.u,'Tolak permintaan tautan'))toast('Permintaan ditolak')};
+ACT.unlink=d=>ask('Lepas tautan akun '+empName(d.id)+'? Orang tersebut tidak dapat masuk sampai ditautkan lagi.',async()=>{if(await put('employees',d.id,{uid:''},'Lepas tautan akun',{merge:true}))toast('Tautan dilepas')});
+ACT.linkPick=d=>{if(!AUTH.user)return toast('Fitur ini memerlukan login');
+ modal(`<h2>Tautkan akun: ${esc(empName(d.id))}</h2><p class="mute sm">Cari email akun yang sudah mendaftar.</p><input id="us" placeholder="Ketik nama…" style="width:100%"><ul class="list" id="ul" style="margin-top:10px"></ul><div class="acts" style="margin-top:12px"><button data-close>Batal</button></div>`);
+ const draw=async q=>{const hits=await AUTH.user.search(q);const ul=$('#ul');if(!ul)return;ul.innerHTML='';if(!hits.length){ul.innerHTML='<li class="mute">Tidak ada hasil. Karyawan juga dapat mengirim permintaan tautan sendiri.</li>';return}
+  hits.forEach(h=>{const li=document.createElement('li');const b=document.createElement('button');b.className='s';b.textContent='Pilih';const t=document.createElement('span');t.textContent=(h.name||'')+(h.email?' · '+h.email:'')+' ';li.append(t,b);
+   b.onclick=async()=>{if(Object.values(S.employees).some(e=>e.uid===h.id))return toast('Akun ini sudah ditautkan ke karyawan lain');if(await put('employees',d.id,{uid:h.id},'Tautkan akun login',{merge:true})){closeModal();toast('Akun ditautkan')}};ul.append(li)})};
+ $('#us').oninput=e=>draw(e.target.value);$('#us').onfocus=()=>draw('');draw('')};
+
+/* ---------- Impor & integrasi ---------- */
+const IMP={
+ emp:{label:'Karyawan',cols:['NIP','Nama','Kantor','Bagian','Jabatan','NIP Atasan','Role'],
+  sample:()=>ents('employees').slice(0,3).map(([,e])=>[e.nip,e.name,S.branches[e.branch]?.code||'',S.depts[e.dept]?.name||'',posName(e.pos),S.employees[e.boss]?.nip||'',e.role])},
+ tgt:{label:'Target dan bobot',cols:['NIP','Kode Indikator','Bobot','Target'],sample:()=>{const sh=Object.values(S.sheets).find(x=>x.per===per());return sh?Object.entries(sh.items).slice(0,4).map(([k,it])=>[S.employees[sh.emp]?.nip,k,it.w,it.t]):[]}},
+ real:{label:'Realisasi',cols:['NIP','Kode Indikator','Realisasi','Bukti'],sample:()=>{const sh=Object.values(S.sheets).find(x=>x.per===per());return sh?Object.entries(sh.items).slice(0,4).map(([k,it])=>[S.employees[sh.emp]?.nip,k,it.r??'','']):[]}},
+ cb:{label:'Data core banking',cols:['NIP','Kode Indikator','Nilai','Tanggal Data'],sample:()=>Object.values(S.sheets).filter(x=>x.per===per()).slice(0,4).flatMap(sh=>Object.entries(sh.items).filter(([k])=>S.indicators[k]?.source==='Core banking').slice(0,1).map(([k,it])=>[S.employees[sh.emp]?.nip,k,it.r??'',today()]))}};
+const findEmp=v=>{v=String(v??'').trim();return Object.keys(S.employees).find(k=>String(S.employees[k].nip)===v)};
+const findBy=(col,v,fields)=>{v=String(v??'').trim().toLowerCase();if(!v)return '';return Object.keys(S[col]).find(k=>k.toLowerCase()===v||fields.some(f=>String(S[col][k][f]||'').toLowerCase()===v))||''};
+const findInd=v=>findBy('indicators',v,['name']);
+function vImpor(){const[t,tb]=tabs('imp',Object.entries(IMP).map(([k,v])=>[k,v.label]).concat([['log','Riwayat impor']]));
+ if(t==='log')return `<div class="bar"><h1>Impor dan integrasi data</h1></div>${tb}<div class="card"><table class="stack"><thead><tr><th>Waktu</th><th>Jenis</th><th>File</th><th>Periode</th><th class="n">Baris</th><th>Rekonsiliasi</th><th>Oleh</th></tr></thead><tbody>${Object.values(S.imports).sort((a,b)=>b.at.localeCompare(a.at)).map(x=>`<tr><td class="sm">${esc(new Date(x.at).toLocaleString('id-ID'))}</td><td>${esc(IMP[x.type]?.label||x.type)}</td><td class="sm">${esc(x.file)}</td><td>${esc(S.periods[x.per]?.name||'–')}</td><td class="n">${fmt(x.n,0)}</td><td class="sm">${x.rec?`${x.rec.cocok||0} cocok · ${x.rec.selisih||0} selisih · ${x.rec.baru||0} baru`:'–'}</td><td>${esc(empName(x.by))}</td></tr>`).join('')||'<tr><td class="mute">Belum ada impor.</td></tr>'}</tbody></table></div>`;
+ const I=IMP[t],pv=ui.imp?.type===t?ui.imp:null;
+ return `<div class="bar"><h1>Impor dan integrasi data</h1></div>${tb}
+ ${t==='cb'?`<div class="card info" style="margin-bottom:14px"><b>Integrasi core banking.</b> Unggah file ekstrak harian/bulanan dari core banking (Excel atau CSV). Sistem mencatat sumber, waktu penarikan data, dan status rekonsiliasi terhadap angka yang diinput manual. Data dari core banking otomatis berstatus “Diverifikasi” oleh sistem dan tetap perlu disetujui atasan. Koneksi API langsung memerlukan server penghubung di jaringan BPR; format kolom di bawah dapat dipakai sebagai spesifikasi untuk vendor core banking.</div>`:''}
+ <div class="card"><div class="bar"><h3>${esc(I.label)} · ${t==='emp'?'semua periode':esc(S.periods[per()]?.name||'')}</h3><button data-act="impTpl" data-t="${t}">Unduh template Excel</button><label class="btn p" style="display:inline-flex;align-items:center">Pilih file Excel/CSV<input type="file" accept=".xlsx,.xls,.csv" data-chg="impFile" data-t="${t}" hidden></label></div>
+ <p class="sm mute">Kolom: ${I.cols.map(esc).join(', ')}. Baris pertama adalah judul kolom.${t!=='emp'?' Kode indikator dapat diisi kode atau nama indikator (lihat lembar “Indikator” di template).':''}</p>
+ ${pv?`<h3 style="margin-top:14px">Pratinjau: ${esc(pv.file)} · ${pv.rows.filter(r=>r.ok).length} siap, ${pv.rows.filter(r=>!r.ok).length} bermasalah</h3><div class="scroll"><table class="stack"><thead><tr><th>#</th><th>Karyawan</th><th>Data</th><th>Status</th></tr></thead><tbody>${pv.rows.slice(0,200).map((r,i)=>`<tr><td>${i+2}</td><td>${esc(r.who)}</td><td class="sm">${esc(r.what)}</td><td>${r.ok?`<span class="pill st-disetujui">${esc(r.msg||'Siap')}</span>`:`<span class="pill st-ditolak">${esc(r.msg)}</span>`}</td></tr>`).join('')}</tbody></table></div>
+ ${pv.warn?.length?`<ul class="list" style="margin-top:10px">${pv.warn.map(w=>`<li class="warn">${esc(w)}</li>`).join('')}</ul>`:''}
+ <div class="acts" style="margin-top:12px"><button data-act="impCancel">Batal</button>${canWrite&&pv.rows.some(r=>r.ok)?`<button class="p" data-act="impApply">Terapkan ${pv.rows.filter(r=>r.ok).length} baris</button>`:''}</div>`:''}</div>`}
+ACT.impTpl=async d=>{try{const I=IMP[d.t];const sh=[[I.label,[I.cols,...I.sample()]]];if(d.t!=='emp')sh.push(['Indikator',[['Kode','Nama','Satuan','Arah'],...ents('indicators').map(([k,v])=>[k,v.name,v.unit,v.dir==='min'?'rendah lebih baik':'tinggi lebih baik'])]]);else sh.push(['Referensi',[['Kode kantor','Nama kantor','','Bagian','','Jabatan'],...Array.from({length:Math.max(ents('branches').length,ents('depts').length,ents('positions').length)},(_,i)=>[ents('branches')[i]?.[1].code||'',ents('branches')[i]?.[1].name||'','',ents('depts')[i]?.[1].name||'','',ents('positions')[i]?.[1].name||''])]]);
+ await saveFile('template-'+d.t+'.xlsx',await xlsxBlob(sh))}catch(e){toast(e.message)}};
+ACT.impCancel=()=>{ui.imp=null;render()};
+CHG.impFile=async inp=>{const f=inp.files[0];if(!f)return;const t=inp.dataset.t;let raw;try{raw=await readSheet(f)}catch(e){return toast('File tidak dapat dibaca: '+e.message)}
+ const p=per(),rows=[],warn=[];const num=v=>v===''||v==null?NaN:+String(v).replace(/\s/g,'').replace(/\.(?=\d{3}(\D|$))/g,'').replace(',','.');
+ raw.forEach(r=>{const eid=findEmp(r.nip);const o={raw:r,eid,who:(r.nama||empName(eid)||'')+' ('+(r.nip||'tanpa NIP')+')',ok:true,msg:''};
+  if(t==='emp'){o.what=[r.jabatan,r.kantor,r.bagian,r.role].filter(Boolean).join(' · ');o.br=findBy('branches',r.kantor,['code','name']);o.dp=findBy('depts',r.bagian,['name']);o.ps=findBy('positions',r.jabatan,['name']);
+   if(!r.nip||!r.nama){o.ok=false;o.msg='NIP dan nama wajib'}else if(!o.br){o.ok=false;o.msg='Kantor tidak dikenal'}else if(!o.dp){o.ok=false;o.msg='Bagian tidak dikenal'}else if(!o.ps){o.ok=false;o.msg='Jabatan tidak dikenal'}else if(r.role&&!ROLES.includes(r.role)){o.ok=false;o.msg='Role tidak dikenal'}else o.msg=eid?'Perbarui':'Karyawan baru'}
+  else{const ind=findInd(r.kodeindikator);o.ind=ind;const sh=eid&&sheet(eid);const it=sh?.items?.[ind];
+   const val=t==='tgt'?num(r.target):t==='real'?num(r.realisasi):num(r.nilai);o.val=val;o.what=(S.indicators[ind]?.name||r.kodeindikator)+': '+(t==='tgt'?'bobot '+r.bobot+'%, target ':'')+(isNaN(val)?'(kosong)':fv(val,S.indicators[ind]?.unit));
+   if(!eid){o.ok=false;o.msg='NIP tidak ditemukan'}else if(!ind){o.ok=false;o.msg='Indikator tidak dikenal'}else if(isNaN(val)){o.ok=false;o.msg='Angka tidak valid'}else if(!perOpen()){o.ok=false;o.msg='Periode ditutup'}
+   else if(t==='tgt'){o.w=num(r.bobot);if(isNaN(o.w)){o.ok=false;o.msg='Bobot tidak valid'}else o.msg=it?'Ubah target':'Indikator baru'}
+   else if(!it){o.ok=false;o.msg='Indikator tidak ada di target karyawan'}else if(it.st==='disetujui'&&t==='real'){o.ok=false;o.msg='Sudah disetujui, gunakan koreksi'}
+   else if(t==='cb'){o.ev=r.tanggaldata||today();o.rec=it.r==null||it.r===''?'baru':Math.abs(+it.r-val)<1e-9?'cocok':'selisih';o.msg=o.rec==='selisih'?'Selisih (manual '+fmt(it.r,2)+')':o.rec==='cocok'?'Cocok':'Data baru';if(it.st==='disetujui'&&o.rec==='cocok'){o.ok=false;o.msg='Cocok, sudah disetujui'}}
+   else{o.ev=r.bukti||'';o.msg='Siap diajukan'}}
+  rows.push(o)});
+ if(t==='tgt'){const tw={};rows.filter(r=>r.ok).forEach(r=>{tw[r.eid]=(tw[r.eid]||{...Object.fromEntries(Object.entries(sheet(r.eid)?.items||{}).map(([k,i])=>[k,+i.w]))});tw[r.eid][r.ind]=r.w});for(const[e,m]of Object.entries(tw)){const s=Object.values(m).reduce((a,b)=>a+b,0);if(Math.abs(s-100)>0.01)warn.push(empName(e)+': total bobot menjadi '+fmt(s,2)+'%, perlu disesuaikan sebelum target disetujui.')}}
+ ui.imp={type:t,file:f.name,rows,warn,per:p};render()};
+ACT.impApply=async()=>{const pv=ui.imp,t=pv.type,p=pv.per,ok=pv.rows.filter(r=>r.ok);const by=me().id,at=now();let rec={cocok:0,selisih:0,baru:0};toast('Memproses '+ok.length+' baris…');
+ try{if(t==='emp'){const ids={};for(const r of ok){const id=r.eid||newId('e');ids[r.raw.nip]=id;const old=S.employees[id]||{};await put('employees',id,{...old,nip:String(r.raw.nip),name:r.raw.nama,branch:r.br,dept:r.dp,pos:r.ps,role:r.raw.role||old.role||'Karyawan',boss:old.boss||''},'',{log:false})}
+   for(const r of ok){if(r.raw.nipatasan){const b=findEmp(r.raw.nipatasan)||ids[r.raw.nipatasan];if(b)await put('employees',ids[r.raw.nip],{boss:b},'',{merge:true,log:false})}}}
+  else{const g={};ok.forEach(r=>(g[r.eid]=g[r.eid]||[]).push(r));
+   for(const[eid,rs]of Object.entries(g)){const sid=p+'__'+eid,sh=S.sheets[sid];
+    if(t==='tgt'){const base=sh||{per:p,emp:eid,fstat:'draft',items:{}};const items={...base.items};rs.forEach(r=>items[r.ind]={...(items[r.ind]||{st:'belum'}),w:r.w,t:r.val,src:'impor:'+pv.file});await put('sheets',sid,{...base,items,tstat:'usulan',tby:by},'',{log:false})}
+    else{const items={};rs.forEach(r=>{const it=sh.items[r.ind];if(t==='real')items[r.ind]={r:r.val,ev:r.ev,st:'diajukan',by,at,note:'',src:'impor:'+pv.file,hist:hpush(it,{r:r.val,st:'diajukan',note:'Impor '+pv.file})};
+      else{rec[r.rec]++;items[r.ind]={r:r.val,st:'diverifikasi',vby:'sistem',vat:at,src:'corebanking',file:pv.file,pulled:String(r.ev),rec:r.rec,recPrev:it.r??null,note:r.rec==='selisih'?'Core banking mengganti input manual '+it.r:'',hist:hpush(it,{r:r.val,st:'diverifikasi',note:'Core banking ('+r.rec+')'})}}});
+     await put('sheets',sid,{items},'',{merge:true,log:false})}}}
+  const lid=newId('imp');await put('imports',lid,{type:t,file:pv.file,per:t==='emp'?'':p,n:ok.length,at,by,rec:t==='cb'?rec:null},'Impor '+IMP[t].label+' ('+pv.file+', '+ok.length+' baris)');
+  ui.imp=null;toast(ok.length+' baris diterapkan');render()}catch(e){fail(e)}};
+
+/* ---------- Insentif, reward & punishment ---------- */
+function incRows(p){const c=cfg();return Object.values(S.sheets).filter(s=>s.per===p&&scope().includes(s.emp)).map(s=>{const e=S.employees[s.emp]||{},cc=calc(s);const fin=s.fstat==='disahkan'?cc.score:null;const g=fin!=null?grade(fin).name:'';const rule=c.inc?.[g]||{};const base=+(c.ibase?.[e.pos]||0);
+ return{emp:s.emp,name:e.name,pos:posName(e.pos),br:brName(e.branch),score:fin,grade:g,base,pct:fin!=null?+(rule.pct||0):null,amt:fin!=null?Math.round(base*(+rule.pct||0)/100):null,act:rule.act||''}}).sort((a,b)=>(b.score??-1)-(a.score??-1))}
+const rp=v=>v==null?'–':'Rp'+Number(v).toLocaleString('id-ID');
+function vInsentif(){const p=per(),snap=S.incentives[p];const rows=snap?snap.rows:incRows(p);const ed=canWrite&&is('Super Admin','HRD');const tot=rows.reduce((a,r)=>a+(r.amt||0),0);const pend=rows.filter(r=>r.score==null).length;
+ return `<div class="bar"><h1>Insentif, reward dan punishment</h1>${ed?`<button class="p" data-act="incFix">${snap?'Hitung ulang dan tetapkan':'Tetapkan perhitungan'}</button>`:''}<button data-act="incXls">Unduh Excel</button></div>
+ <div class="grid g4" style="margin-bottom:14px"><div class="card tile"><div class="l">Total insentif ${esc(S.periods[p]?.name||'')}</div><div class="v">${rp(tot)}</div><div class="mute sm">${snap?'Ditetapkan '+esc(new Date(snap.at).toLocaleDateString('id-ID'))+' oleh '+esc(empName(snap.by)):'Simulasi, belum ditetapkan'}</div></div>
+ <div class="card tile"><div class="l">Karyawan dengan nilai final</div><div class="v">${rows.length-pend}</div><div class="mute sm">${pend} belum disahkan, belum dihitung</div></div></div>
+ <div class="card"><div class="scroll"><table class="stack"><thead><tr><th>Karyawan</th><th>Kantor</th><th class="n">Nilai final</th><th>Predikat</th><th class="n">Insentif dasar</th><th class="n">%</th><th class="n">Insentif</th><th>Reward / punishment</th></tr></thead><tbody>
+ ${rows.map(r=>`<tr><td>${esc(r.name)}<div class="sm mute">${esc(r.pos)}</div></td><td>${esc(r.br)}</td><td class="n">${fmt(r.score)}</td><td>${r.score!=null?gp(r.score):'<span class="pill st-belum">Belum disahkan</span>'}</td><td class="n">${rp(r.base)}</td><td class="n">${r.pct==null?'–':fmt(r.pct,0)+'%'}</td><td class="n"><b>${rp(r.amt)}</b></td><td class="sm">${esc(r.act)}</td></tr>`).join('')||'<tr><td class="mute">Tidak ada data.</td></tr>'}</tbody></table></div>
+ <p class="note">Aturan insentif (persentase per predikat dan insentif dasar per jabatan) diatur terpisah dari rumus KPI di Pengaturan → Insentif, sehingga perubahan aturan tidak mengubah histori penilaian. Perhitungan yang sudah ditetapkan disimpan apa adanya. Hanya nilai yang sudah disahkan yang dihitung.</p></div>`}
+ACT.incFix=()=>{const p=per();ask('Tetapkan perhitungan insentif '+(S.periods[p]?.name||'')+'? Hasil disimpan sebagai arsip.',async()=>{const rows=incRows(p);if(await put('incentives',p,{per:p,at:now(),by:me().id,rows,rules:{inc:cfg().inc,ibase:cfg().ibase}},'Tetapkan insentif'))toast('Perhitungan insentif ditetapkan')})};
+ACT.incXls=async()=>{try{const p=per(),rows=S.incentives[p]?.rows||incRows(p);await saveFile('insentif-'+p+'.xlsx',await xlsxBlob([['Insentif',[['Nama','Jabatan','Kantor','Nilai final','Predikat','Insentif dasar','Persen','Insentif','Reward/punishment'],...rows.map(r=>[r.name,r.pos,r.br,r.score==null?'':Math.round(r.score*100)/100,r.grade,r.base,r.pct??'',r.amt??'',r.act])]]]))}catch(e){toast(e.message)}};
+
+/* ---------- Perilaku, kalibrasi, koreksi ---------- */
+function behForm(eid,who){const sh=sheet(eid),cur=sh?.beh?.[who]||{},c=cfg();
+ return `<div class="scroll"><table><thead><tr><th>Aspek perilaku</th>${[1,2,3,4,5].map(n=>`<th class="n" title="${BLBL[n]}">${n}</th>`).join('')}</tr></thead><tbody>${c.behav.map(b=>`<tr><td><b>${esc(b.name)}</b><div class="sm mute">${esc(b.desc)}</div></td>${[1,2,3,4,5].map(n=>`<td class="n"><input type="radio" name="b_${esc(b.k)}" value="${n}" ${+cur[b.k]===n?'checked':''} aria-label="${esc(b.name)} ${n}" style="min-height:auto;width:20px;height:20px"></td>`).join('')}</tr>`).join('')}</tbody></table></div>
+ <p class="note">Rubrik: 1 Kurang (70) · 2 Cukup (85) · 3 Baik (95) · 4 Sangat baik (105) · 5 Istimewa (120). Nilai perilaku = rata-rata, berbobot ${fmt(c.wb,0)}% pada nilai akhir.</p>`}
+const readBeh=root=>{const o={};for(const b of cfg().behav){const x=root.querySelector(`input[name="b_${CSS.escape(b.k)}"]:checked`);if(!x)return null;o[b.k]=+x.value}return o};
+ACT.behBoss=d=>{const sh=sheet(d.id);modal(`<h2>Penilaian perilaku kerja</h2><p class="mute">${esc(empName(d.id))} · ${esc(S.periods[per()]?.name||'')}</p>${sh?.beh?.self?`<div class="card info" style="margin-bottom:10px">Penilaian diri karyawan: ${cfg().behav.map(b=>esc(b.name)+' '+(sh.beh.self[b.k]||'–')).join(' · ')}</div>`:''}<div id="bf">${behForm(d.id,'boss')}</div><label class="mute sm">Catatan evaluasi atasan<textarea id="bn2">${esc(sh?.note||'')}</textarea></label><div class="acts" style="margin-top:12px"><button data-close>Batal</button><button class="p" id="okb2">Simpan penilaian</button></div>`);
+ $('#okb2').onclick=async()=>{const b=readBeh($('#bf'));if(!b)return toast('Isi semua aspek perilaku');if(await put('sheets',per()+'__'+d.id,{beh:{boss:{...b,by:me().id,at:now()}},note:$('#bn2').value},'Penilaian perilaku oleh atasan',{merge:true})){closeModal();await notify(d.id,'Penilaian perilaku diisi','Atasan Anda telah mengisi penilaian perilaku kerja.','dasbor');toast('Penilaian perilaku tersimpan')}}};
+ACT.behSelf=async()=>{const b=readBeh($('#bself'));if(!b)return toast('Isi semua aspek penilaian diri');if(await put('sheets',per()+'__'+me().id,{beh:{self:{...b,at:now()}}},'Penilaian diri',{merge:true}))toast('Penilaian diri tersimpan')};
+ACT.cal=d=>{const sh=sheet(d.id),c=calc(sh),mx=+cfg().calmax||10;modal(`<h2>Kalibrasi nilai</h2><p>${esc(empName(d.id))}: nilai sebelum kalibrasi ${fmt((c.score??0)-(c.cal||0))}</p><form class="form" id="f"><label>Penyesuaian (−${mx} sampai +${mx})<input name="d" type="number" step="0.1" min="-${mx}" max="${mx}" value="${esc(sh.cal?.d??0)}"></label><label class="w">Alasan kalibrasi (wajib)<textarea name="why">${esc(sh.cal?.why||'')}</textarea></label></form><p class="note">Kalibrasi menyelaraskan standar penilaian antarunit. Setiap kalibrasi tercatat di audit trail.</p><div class="acts"><button data-close>Batal</button><button class="p" id="sv">Simpan</button></div>`);
+ $('#sv').onclick=async()=>{const fd=Object.fromEntries(new FormData($('#f')));const v=+fd.d;if(isNaN(v)||Math.abs(v)>mx)return toast('Penyesuaian maksimal ±'+mx);if(!fd.why.trim())return toast('Isi alasan kalibrasi');if(await put('sheets',per()+'__'+d.id,{cal:{d:v,why:fd.why.trim(),by:me().id,at:now()}},'Kalibrasi nilai',{merge:true}))closeModal(),toast('Kalibrasi tersimpan')}};
+ACT.koreksi=d=>{const sh=S.sheets[d.s],it=sh.items[d.k],ind=S.indicators[d.k]||{};modal(`<h2>Koreksi realisasi</h2><p>${esc(empName(sh.emp))} · ${esc(ind.name)} · saat ini ${esc(fv(it.r,ind.unit))}</p><form class="form" id="f"><label>Realisasi yang benar<input name="r" type="number" step="any" value="${esc(it.r??'')}"></label><label class="w">Alasan koreksi (wajib)<textarea name="why"></textarea></label></form><p class="note">Realisasi hasil koreksi kembali ke status “Diajukan” dan harus diverifikasi serta disetujui ulang.</p><div class="acts"><button data-close>Batal</button><button class="p" id="sv">Simpan koreksi</button></div>`);
+ $('#sv').onclick=async()=>{const fd=Object.fromEntries(new FormData($('#f')));if(fd.r===''||isNaN(+fd.r))return toast('Isi realisasi');if(!fd.why.trim())return toast('Isi alasan koreksi');const r=+fd.r;
+  if(await put('sheets',d.s,{items:{[d.k]:{r,st:'diajukan',by:me().id,at:now(),note:'Koreksi: '+fd.why.trim(),hist:hpush(it,{r,st:'diajukan',note:'Koreksi: '+fd.why.trim()})}}},'Koreksi realisasi',{merge:true})){closeModal();await notify(sh.emp,'Realisasi dikoreksi',ind.name+' dikoreksi menjadi '+fv(r,ind.unit)+'. Alasan: '+fd.why.trim(),'dasbor');toast('Koreksi tersimpan')}}};
+CHG.evFile=async inp=>{const f=inp.files[0];if(!f)return;if(!AUTH.assets)return toast('Upload tidak tersedia untuk akun ini');if(f.size>32*1024*1024)return toast('Ukuran file maksimal 32 MB');toast('Mengunggah '+f.name+'…');
+ try{const a=await AUTH.assets.upload(f);const k=inp.dataset.k,sid=per()+'__'+ui.emp;const it=S.sheets[sid].items[k];const files=[...(it.files||[]),{id:a.id,name:f.name,at:now(),by:me().id}].slice(-5);
+  if(await put('sheets',sid,{items:{[k]:{files}}},'Upload bukti pencapaian',{merge:true}))toast('Bukti terunggah')}catch(e){toast(e?.code==='unsupported_type'?e.message:'Gagal mengunggah: '+(e?.message||e?.code))}};
+const evLinks=it=>(it.files||[]).map(f=>`<a href="#" onclick="kpiOpenFile(this.dataset.p);return false" data-p="${esc(f.id)}" class="sm" style="display:block">📎 ${esc(f.name)}</a>`).join('');
+
+/* ---------- Analisis tren ---------- */
+function declines(emps){const ps=periodList().map(([k])=>k);const out=[];if(ps.length<3)return out;const last=ps.slice(-3);
+ for(const e of emps){const shs=last.map(p=>sheet(e,p));if(shs.some(x=>!x))continue;for(const k of Object.keys(shs[2].items||{})){const v=shs.map(s=>{const it=s.items?.[k];return it&&it.st!=='belum'&&it.st!=='ditolak'?sc(it,S.indicators[k]):null});if(v.every(x=>x!=null)&&v[0]>v[1]&&v[1]>v[2]&&v[0]-v[2]>=3)out.push({e,k,v})}}
+ return out.sort((a,b)=>(b.v[0]-b.v[2])-(a.v[0]-a.v[2]))}
+
+render();window.KPI_READY.then(boot);
+}
+</script>
+</body>
+</html>
