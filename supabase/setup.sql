@@ -11,6 +11,7 @@ create table if not exists public.docs (
 );
 create index if not exists docs_col_at on public.docs (col, at desc);
 alter table public.docs replica identity full;
+grant select, insert, update, delete on public.docs to authenticated;
 
 -- Anggota = akun yang sudah ditautkan ke data karyawan.
 -- Selama belum ada satu pun akun yang ditautkan (database baru), akun pertama dianggap anggota
