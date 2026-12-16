@@ -285,7 +285,8 @@ const now=()=>new Date().toISOString();
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',2600)};
 const byName=(a,b)=>(a[1].name||'').localeCompare(b[1].name||'');
-const ents=c=>Object.entries(S[c]).sort(byName);
+const byCode=(a,b)=>String(a[1].code||'').localeCompare(String(b[1].code||''),undefined,{numeric:true})||byName(a,b);
+const ents=c=>Object.entries(S[c]).sort(c==='branches'?byCode:byName);
 const empName=id=>S.employees[id]?.name||'–';
 const posName=id=>S.positions[id]?.name||'–';
 const brName=id=>S.branches[id]?.name||'–';
@@ -488,7 +489,7 @@ function vDash(){const m=me(),p=per(),P=S.periods[p];
  const pend=items.filter(x=>x.it.st!=='disetujui').length;
  const title=is('Kepala Cabang')?'Dashboard '+brName(m.branch):is('Kepala Bagian')?'Dashboard bagian '+(S.depts[m.dept]?.name||''):is('Supervisor')?'Dashboard tim '+m.name:'Dashboard '+(is('Direksi')?'Direksi':role());
  const tk=tasks();
- const brs=[...new Set(sc_.map(k=>S.employees[k]?.branch))].filter(Boolean);
+ const brs=[...new Set(sc_.map(k=>S.employees[k]?.branch))].filter(Boolean).sort((x,y)=>byCode([x,S.branches[x]||{}],[y,S.branches[y]||{}]));
  const brRows=brs.map(b=>({l:brName(b),v:avg(sh.filter(s=>S.employees[s.emp]?.branch===b).map(s=>calc(s).score))})).sort((x,y)=>(y.v??-1)-(x.v??-1));
  const catRows=Object.entries(CATS).map(([k,l])=>{const xs=done.filter(x=>S.indicators[x.k]?.cat===k);return{l,v:avg(xs.map(x=>x.v))}}).filter(r=>r.v!=null);
  const PL=periodList(),trendL=PL.map(([,pv])=>pv.name.replace('Triwulan','Tw'));
@@ -515,7 +516,7 @@ function vDash(){const m=me(),p=per(),P=S.periods[p];
  const ini=n=>String(n||'?').split(/\s+/).filter(Boolean).slice(0,2).map(w=>w[0]).join('').toUpperCase();
  const BARS='<svg viewBox="0 0 14 14"><rect x="1" y="8" width="3" height="5" rx="1" fill="currentColor"/><rect x="5.5" y="5" width="3" height="8" rx="1" fill="currentColor"/><rect x="10" y="1" width="3" height="12" rx="1" fill="currentColor" opacity=".35"/></svg>';
  const mini=v=>{const cap=+cfg().cap||120,f=Math.max(0,Math.min(1,(v||0)/cap)),C=2*Math.PI*9;return `<svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="9" fill="none" stroke="#ece9fb" stroke-width="5"/><circle cx="13" cy="13" r="9" fill="none" stroke="#9b8cf2" stroke-width="5" stroke-dasharray="${(f*C).toFixed(1)} ${C.toFixed(1)}" transform="rotate(-90 13 13)"/></svg>`};
- const tl=lst.map(({s,c},i)=>{const e=S.employees[s.emp]||{};const g=grade(c.score);return `<li><span class="av" style="background:${AVC[(s.emp.charCodeAt(s.emp.length-1)||0)%AVC.length]}">${esc(ini(e.name))}</span><div class="nm"><b>${esc(e.name||s.emp)}</b><small>${esc(posName(e.pos))}</small></div><span class="gr"><span class="chip" style="color:${g.c}">${BARS}<span style="color:var(--ink)">${esc(g.name)}</span></span></span><span class="of"><i></i>${esc(brName(e.branch).replace(/^Kantor /,''))}</span><span class="pc2">${mini(c.score)}${fmt(c.score)}</span><button class="kebab" data-act="empDash" data-id="${esc(s.emp)}" aria-label="Detail ${esc(e.name||'')}">⋮</button></li>`}).join('');
+ const tl=lst.map(({s,c},i)=>{const e=S.employees[s.emp]||{};const g=grade(c.score);return `<li><span class="av" style="background:${AVC[(s.emp.charCodeAt(s.emp.length-1)||0)%AVC.length]}">${esc(ini(e.name))}</span><div class="nm"><b>${esc(e.name||s.emp)}</b><small>${esc(posName(e.pos))}</small></div><span class="gr"><span class="chip" style="color:${g.c}">${BARS}<span style="color:var(--ink)">${esc(g.name)}</span></span></span><span class="of"><i></i>${esc(brName(e.branch))}</span><span class="pc2">${mini(c.score)}${fmt(c.score)}</span><button class="kebab" data-act="empDash" data-id="${esc(s.emp)}" aria-label="Detail ${esc(e.name||'')}">⋮</button></li>`}).join('');
  return `<div class="bar" style="margin-bottom:22px"><h1 style="font-size:30px;font-weight:600">Dashboard</h1><span class="mute">${esc(title.replace(/^Dashboard ?/,''))}${title!=='Dashboard'?' · ':''}${esc(P?.name||'')} · batas input ${esc(P?.due||'–')}</span></div>${simple()&&is('Super Admin','HRD')?guide():''}
  <div class="kh">
   <div><div class="num">${a==null?'–':fmt(a)}</div><div class="cap">rata-rata nilai KPI ${esc(P?.name||'')} ${prevAvg!=null?delta(a,prevAvg):''}</div></div>
