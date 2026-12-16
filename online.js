@@ -32,12 +32,12 @@
     '#kpiGate button.g{background:#f1f2f4;color:#222;margin-top:10px}' +
     '#kpiGate .msg{margin-top:12px;font-size:13px;min-height:18px}#kpiGate .err{color:#c0392b}#kpiGate .ok{color:#16804a}' +
     '#kpiGate a{color:#e0482a;cursor:pointer;font-size:13px}#kpiGate .links{display:flex;justify-content:space-between;margin-top:14px}' +
-    '#kpiOut{margin:14px 12px 0;padding:10px 12px;border-top:1px solid #eceef1;font-size:12px;color:#6b7280;word-break:break-all}' +
-    '#kpiOut a{color:#e0482a;cursor:pointer;font-weight:600;display:inline-block;margin-top:4px}';
+    '#kpiOut{padding-top:14px;border-top:1px solid #eceef1}' +
+    '#kpiOut a{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#8a909a;cursor:pointer}#kpiOut a:hover{background:#f2f3f5;color:#16181d}#kpiOut svg{width:21px;height:21px}';
   function gate(html) {
     var g = document.getElementById('kpiGate');
     if (!g) {
-      var st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
+      var st = document.createElement('style'); st.id = 'kpiCss'; st.textContent = CSS; document.head.appendChild(st);
       g = document.createElement('div'); g.id = 'kpiGate'; document.body.appendChild(g);
     }
     g.innerHTML = '<div class="box">' + html + '</div>';
@@ -261,10 +261,11 @@
   function start() {
     if (started) return; started = true;
     closeGate(); listenRealtime();
+    if (!document.getElementById('kpiCss')) { var st = document.createElement('style'); st.id = 'kpiCss'; st.textContent = CSS; document.head.appendChild(st); }
     var aside = document.querySelector('aside');
     if (aside) {
       var d = document.createElement('div'); d.id = 'kpiOut';
-      d.innerHTML = 'Masuk sebagai<br><b>' + esc(USER.email) + '</b><br><a>Keluar</a>';
+      d.innerHTML = '<a title="Keluar (' + esc(USER.email) + ')" aria-label="Keluar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg></a>';
       d.querySelector('a').onclick = async function () { await sb.auth.signOut(); location.reload(); };
       aside.appendChild(d);
     }
