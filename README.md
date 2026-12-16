@@ -29,3 +29,5 @@ Karyawan mendaftar sendiri dengan email, memilih namanya, lalu Super Admin/HRD m
 ## Cadangan
 
 Unduh cadangan rutin dari **Pengaturan → Data → Unduh backup**. Supabase versi gratis tidak menyimpan cadangan otomatis.
+
+Alamat produksi: lihat dashboard Vercel proyek `aplikasi-kpi-bpr`.
