@@ -59,7 +59,7 @@
   function showLogin(mode) {
     mode = mode || 'in';
     var title = { in: 'Masuk', up: 'Daftar akun', reset: 'Lupa kata sandi' }[mode];
-    gate('<h1>' + title + '</h1><p>Aplikasi KPI · ' + esc(CFG.company || 'BPR') + '</p>' +
+    gate('<img src="logo-bpr.png" alt="" style="width:170px;display:block;margin:0 auto 18px"><h1>' + title + '</h1><p>Sistem Manajemen Kinerja · ' + esc(CFG.company || 'BPR') + '</p>' +
       '<form id="kpiF"><label>Email<input name="email" type="email" autocomplete="username" required></label>' +
       (mode !== 'reset' ? '<label>Kata sandi<input name="pw" type="password" autocomplete="' + (mode === 'up' ? 'new-password' : 'current-password') + '" required minlength="6"></label>' : '') +
       '<button type="submit">' + { in: 'Masuk', up: 'Daftar', reset: 'Kirim tautan atur ulang' }[mode] + '</button></form><div class="msg"></div>' +
