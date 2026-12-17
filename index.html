@@ -139,8 +139,8 @@ tr.click{cursor:pointer}tr.click:hover td{background:#fafafa}
 @media(max-width:700px){.ks{grid-template-columns:minmax(0,1fr)}.ks>div{border-left:0;padding-left:0;border-top:1px solid var(--line)}.ks>div:first-child{border-top:0}.tl li{grid-template-columns:40px minmax(0,1fr) 70px 24px}.tl .gr,.tl .of{display:none}}
 @media(prefers-reduced-motion:no-preference){.row .fl,.cols i{transition:width .4s,height .4s}}
 nav a .lbl{display:none}
-@media(min-width:861px){aside{width:76px;box-sizing:border-box;transition:width .15s,box-shadow .15s}
-aside:hover,aside:focus-within{width:230px;align-items:stretch;padding-left:14px;padding-right:14px;box-shadow:8px 0 24px rgba(16,24,40,.08)}
+@media(min-width:861px){.shell{transition:grid-template-columns .15s}.shell:has(aside:hover),.shell:has(aside:focus-within){grid-template-columns:230px minmax(0,1fr)}aside{width:auto;box-sizing:border-box}
+aside:hover,aside:focus-within{width:230px;align-items:stretch;padding-left:14px;padding-right:14px}
 aside:hover nav,aside:focus-within nav{align-items:stretch}
 aside:hover nav a,aside:focus-within nav a{width:auto;border-radius:12px;display:flex;justify-content:flex-start;gap:12px;padding:0 12px}
 aside:hover nav a .lbl,aside:focus-within nav a .lbl{display:inline;font-size:14px;font-weight:500;white-space:nowrap}
