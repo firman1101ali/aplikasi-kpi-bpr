@@ -138,25 +138,18 @@ tr.click{cursor:pointer}tr.click:hover td{background:#fafafa}
 @media(max-width:1000px){.kh,.kb{grid-template-columns:minmax(0,1fr)}.kb>section+section{border-left:0;padding-left:0;border-top:1px solid var(--line)}.kb>section{padding-right:0}}
 @media(max-width:700px){.ks{grid-template-columns:minmax(0,1fr)}.ks>div{border-left:0;padding-left:0;border-top:1px solid var(--line)}.ks>div:first-child{border-top:0}.tl li{grid-template-columns:40px minmax(0,1fr) 70px 24px}.tl .gr,.tl .of{display:none}}
 @media(prefers-reduced-motion:no-preference){.row .fl,.cols i{transition:width .4s,height .4s}}
-.menubtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
-.menubtn:hover{background:#f2f3f5}.menubtn svg{width:21px;height:21px}
 nav a .lbl{display:none}
-@media(min-width:861px){.shell{transition:grid-template-columns .2s}
-body.navopen .shell{grid-template-columns:230px minmax(0,1fr)}
-body.navopen aside{align-items:stretch;padding-left:14px;padding-right:14px}
-body.navopen .menubtn{margin-left:0}
-body.navopen nav{align-items:stretch}
-body.navopen nav a{width:auto;border-radius:12px;display:flex;justify-content:flex-start;gap:12px;padding:0 12px}
-body.navopen nav a .lbl{display:inline;font-size:14px;font-weight:500;white-space:nowrap}
-body.navopen nav a .n{position:static;margin-left:auto!important}
-body.navopen nav a::after{display:none}
-body.navopen #kpiOut a{width:44px}}
-@media(max-width:860px){.menubtn{display:none}}
+@media(min-width:861px){aside{width:76px;box-sizing:border-box;transition:width .15s,box-shadow .15s}
+aside:hover,aside:focus-within{width:230px;align-items:stretch;padding-left:14px;padding-right:14px;box-shadow:8px 0 24px rgba(16,24,40,.08)}
+aside:hover nav,aside:focus-within nav{align-items:stretch}
+aside:hover nav a,aside:focus-within nav a{width:auto;border-radius:12px;display:flex;justify-content:flex-start;gap:12px;padding:0 12px}
+aside:hover nav a .lbl,aside:focus-within nav a .lbl{display:inline;font-size:14px;font-weight:500;white-space:nowrap}
+aside:hover nav a .n,aside:focus-within nav a .n{position:static;margin-left:auto!important}
+nav a::after{display:none}}
 </style><script src="vendor/supabase.js"></script><script src="config.js"></script><script src="online.js"></script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <div class="shell">
 <aside>
- <button type="button" id="menuBtn" class="menubtn" aria-label="Tampilkan nama menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <nav id="nav"></nav>
 </aside>
 <div class="wrap">
@@ -957,9 +950,6 @@ function declines(emps){const ps=periodList().map(([k])=>k);const out=[];if(ps.l
 render();window.KPI_READY.then(boot);
 }
 </script>
-<script>
-(function(){const b=document.getElementById('menuBtn');const set=o=>{document.body.classList.toggle('navopen',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Sembunyikan nama menu':'Tampilkan nama menu');try{localStorage.setItem('kpiNav',o?'1':'0')}catch(e){}};
-let o=false;try{o=localStorage.getItem('kpiNav')==='1'}catch(e){}set(o);b.addEventListener('click',()=>set(!document.body.classList.contains('navopen')))})();
-</script>
+
 </body>
 </html>
