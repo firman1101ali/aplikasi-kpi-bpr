@@ -138,21 +138,32 @@ tr.click{cursor:pointer}tr.click:hover td{background:#fafafa}
 @media(max-width:1000px){.kh,.kb{grid-template-columns:minmax(0,1fr)}.kb>section+section{border-left:0;padding-left:0;border-top:1px solid var(--line)}.kb>section{padding-right:0}}
 @media(max-width:700px){.ks{grid-template-columns:minmax(0,1fr)}.ks>div{border-left:0;padding-left:0;border-top:1px solid var(--line)}.ks>div:first-child{border-top:0}.tl li{grid-template-columns:40px minmax(0,1fr) 70px 24px}.tl .gr,.tl .of{display:none}}
 @media(prefers-reduced-motion:no-preference){.row .fl,.cols i{transition:width .4s,height .4s}}
-.menubtn{flex:none;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
-.menubtn:hover{background:#f2f3f5}.menubtn svg{width:20px;height:20px}
-@media(min-width:861px){.shell{transition:grid-template-columns .2s}body:not(.navopen) .shell{grid-template-columns:0 minmax(0,1fr)}body:not(.navopen) aside{visibility:hidden;overflow:hidden;border-right:0;padding-left:0;padding-right:0}body.navopen .menubtn{background:#eef0f3}}
+.menubtn{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0}
+.menubtn:hover{background:#f2f3f5}.menubtn svg{width:21px;height:21px}
+nav a .lbl{display:none}
+@media(min-width:861px){.shell{transition:grid-template-columns .2s}
+body.navopen .shell{grid-template-columns:230px minmax(0,1fr)}
+body.navopen aside{align-items:stretch;padding-left:14px;padding-right:14px}
+body.navopen .menubtn{margin-left:0}
+body.navopen nav{align-items:stretch}
+body.navopen nav a{width:auto;border-radius:12px;display:flex;justify-content:flex-start;gap:12px;padding:0 12px}
+body.navopen nav a .lbl{display:inline;font-size:14px;font-weight:500;white-space:nowrap}
+body.navopen nav a .n{position:static;margin-left:auto!important}
+body.navopen nav a::after{display:none}
+body.navopen #kpiOut a{width:44px}}
 @media(max-width:860px){.menubtn{display:none}}
 </style><script src="vendor/supabase.js"></script><script src="config.js"></script><script src="online.js"></script><script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script></head>
 <body>
 <div class="shell">
 <aside>
+ <button type="button" id="menuBtn" class="menubtn" aria-label="Tampilkan nama menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
  <nav id="nav"></nav>
 </aside>
 <div class="wrap">
 <div class="sim" id="simbar">Data simulasi: seluruh angka contoh bukan data aktual BPR</div>
 <header>
  <div class="top">
-  <div class="brand"><button type="button" id="menuBtn" class="menubtn" aria-label="Tampilkan menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><img src="logo-bpr.png" alt="" class="blogo"><div><b id="coname">PT BPR Sinar Mas Pelita</b><small>Key Performance Indicator</small></div></div>
+  <div class="brand"><img src="logo-bpr.png" alt="" class="blogo"><div><b id="coname">PT BPR Sinar Mas Pelita</b><small>Key Performance Indicator</small></div></div>
   <label class="ctl">Periode<select id="perSel"></select></label>
   <label class="ctl" id="meWrap">Masuk sebagai (mode uji coba)<select id="meSel"></select></label>
   <div class="ctl" id="meName" hidden></div>
@@ -442,7 +453,7 @@ function render(){
  let rt=(location.hash||'').slice(1)||'dasbor';if(rt==='target'||rt==='realisasi'){ui.tab.lb=rt==='target'&&!is('Karyawan')?'daftar':'lembar';if(rt==='realisasi')ui.emp=me().id;rt='lembar';history.replaceState(null,'','#lembar')}let r=R.find(x=>x[0]===rt);if(!r||(r[2]&&!r[2].includes(role()))){r=R[0];rt='dasbor'}ui.route=rt;
  const tk=tasks();const badge={lembar:tk.real+tk.tgt,verifikasi:tk.ver+tk.app,penilaian:tk.fin+tk.beh};
  const SL={dasbor:'Beranda',organisasi:'Karyawan',realisasi:'Isi KPI',verifikasi:'Persetujuan',penilaian:'Hasil penilaian'},HID=['master-kpi','target','insentif','impor'];
- $('#nav').innerHTML=R.filter(x=>(!x[2]||x[2].includes(role()))&&!(simple()&&HID.includes(x[0])&&x[0]!==rt)).map(x=>`<a href="#${x[0]}" class="${x[0]===rt?'on':''}" data-tip="${esc(x[1])}" aria-label="${esc(x[1])}">${ICO[x[0]]||ICO.dasbor}${badge[x[0]]?`<span class="n">${badge[x[0]]}</span>`:''}</a>`).join('');
+ $('#nav').innerHTML=R.filter(x=>(!x[2]||x[2].includes(role()))&&!(simple()&&HID.includes(x[0])&&x[0]!==rt)).map(x=>`<a href="#${x[0]}" class="${x[0]===rt?'on':''}" data-tip="${esc(x[1])}" aria-label="${esc(x[1])}">${ICO[x[0]]||ICO.dasbor}<span class="lbl">${esc(x[1])}</span>${badge[x[0]]?`<span class="n">${badge[x[0]]}</span>`:''}</a>`).join('');
  let pre='';if(mode==='memory')pre+=`<div class="card info" style="margin-bottom:14px">${esc(ui.memMsg)}</div>`;
  if(!canWrite)pre+=`<div class="card info" style="margin-bottom:14px">Anda membuka aplikasi dengan akses baca saja.</div>`;
  if(mode==='db'&&!Object.keys(S.employees).length){V.innerHTML=pre+`<div class="card empty"><h2>Database masih kosong</h2><p>Muat data simulasi untuk mencoba aplikasi, lalu ganti dengan data organisasi Anda.</p><button class="p" id="seedBtn">Muat data simulasi</button></div>`;$('#seedBtn').onclick=seedDb;return}
@@ -947,7 +958,7 @@ render();window.KPI_READY.then(boot);
 }
 </script>
 <script>
-(function(){const b=document.getElementById('menuBtn');const set=o=>{document.body.classList.toggle('navopen',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Sembunyikan menu':'Tampilkan menu');try{localStorage.setItem('kpiNav',o?'1':'0')}catch(e){}};
+(function(){const b=document.getElementById('menuBtn');const set=o=>{document.body.classList.toggle('navopen',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Sembunyikan nama menu':'Tampilkan nama menu');try{localStorage.setItem('kpiNav',o?'1':'0')}catch(e){}};
 let o=false;try{o=localStorage.getItem('kpiNav')==='1'}catch(e){}set(o);b.addEventListener('click',()=>set(!document.body.classList.contains('navopen')))})();
 </script>
 </body>
